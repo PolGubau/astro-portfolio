@@ -180,49 +180,49 @@
       "src": "^/projects/docs/use-debounce\\.en-US/?$",
       "status": 308,
       "headers": {
-        "Location": "https://ui.polgubau.com/docs/use-debounce.en-US"
+        "Location": "https://ui.polgubau.com/docs/useDebounce"
       }
     },
     {
       "src": "^/projects/docs/component_accordion\\.en-US/?$",
       "status": 308,
       "headers": {
-        "Location": "https://ui.polgubau.com/docs/component_accordion.en-US"
+        "Location": "https://ui.polgubau.com/docs/accordion"
       }
     },
     {
       "src": "^/projects/docs/component_pagination\\.en-US/?$",
       "status": 308,
       "headers": {
-        "Location": "https://ui.polgubau.com/docs/component_pagination.en-US"
+        "Location": "https://ui.polgubau.com/docs/pagination"
       }
     },
     {
       "src": "^/projects/docs/component_card-stack\\.en-US/?$",
       "status": 308,
       "headers": {
-        "Location": "https://ui.polgubau.com/docs/component_card-stack.en-US"
+        "Location": "https://ui.polgubau.com/docs/cardstack"
       }
     },
     {
       "src": "^/projects/docs/component_select\\.en-US/?$",
       "status": 308,
       "headers": {
-        "Location": "https://ui.polgubau.com/docs/component_select.en-US"
+        "Location": "https://ui.polgubau.com/docs/select"
       }
     },
     {
       "src": "^/projects/docs/helpers_merge-deep\\.en-US/?$",
       "status": 308,
       "headers": {
-        "Location": "https://ui.polgubau.com/docs/helpers_merge-deep.en-US"
+        "Location": "https://ui.polgubau.com/docs/mergeDeep"
       }
     },
     {
       "src": "^/projects/docs/component_tabs\\.en-US/?$",
       "status": 308,
       "headers": {
-        "Location": "https://ui.polgubau.com/docs/component_tabs.en-US"
+        "Location": "https://ui.polgubau.com/docs/tabs"
       }
     },
     {

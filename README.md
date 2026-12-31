@@ -80,3 +80,7 @@ project-level redirect rules for the old blog and www hosts. Publish those rules
 only after the matching destinations on the canonical domain are live. Unique
 historical articles, projects and assets on www stay available at their original
 paths; the migration does not remove them.
+
+`scripts/seo-docs-hosts.json` records additional redirects for known documentation
+moves and the noindex header for Storybook preview routes. Public documentation
+remains indexable; only the UI preview shell and iframe variants are excluded.

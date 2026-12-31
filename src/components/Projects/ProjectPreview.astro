@@ -27,7 +27,7 @@ const textColor = getContrastTextColor(color);
 ---
 
 <div
-  class="group project-cascade relative flex h-64 cursor-pointer flex-col overflow-hidden md:h-96"
+  class="group relative flex h-64 cursor-pointer flex-col overflow-hidden md:h-96"
 >
   <a
     href={localizePath(`/projects/${slug}`, locale)}
@@ -37,7 +37,7 @@ const textColor = getContrastTextColor(color);
   >
     <!-- Title: foreground color is selected from the project's luminance. -->
     <header class="absolute top-5 left-5 z-30 flex flex-col gap-2">
-      <h3
+      <h2
         class:list={[
           "font-medium leading-snug",
           titleSize,
@@ -45,7 +45,7 @@ const textColor = getContrastTextColor(color);
         ]}
       >
         {title}
-      </h3>
+      </h2>
       <div class="flex items-center gap-1.5">
         {
           isActive && (
@@ -93,7 +93,7 @@ const textColor = getContrastTextColor(color);
 
     <!-- Footer - slides up on hover -->
     <footer
-      class="absolute bottom-0 left-0 right-0 z-10 flex flex-col gap-2 translate-y-full bg-gradient-to-t from-background via-background/70 to-transparent px-5 pb-2 pt-2 transition-transform duration-300 backdrop-blur-md ease-out group-hover:translate-y-0 rounded-t-3xl"
+      class="absolute bottom-0 left-0 right-0 z-10 flex flex-col gap-2 translate-y-full bg-gradient-to-t from-background via-background/70 to-transparent px-5 pb-2 pt-2 transition-transform duration-300 backdrop-blur-md ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 rounded-t-3xl"
     >
       {
         tags.length > 0 && (

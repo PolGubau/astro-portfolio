@@ -2,6 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
+      "src": "^/(?:profile-photo\\.webp|thumbnail\\.(?:webp|png))$",
+      "status": 308,
+      "headers": {
+        "Location": "/pol-gubau-amores.webp"
+      }
+    },
+    {
       "src": "^/fuzzy/?$",
       "status": 308,
       "headers": {

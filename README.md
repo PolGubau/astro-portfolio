@@ -17,15 +17,13 @@ This is the repository for my personal portfolio and blog. It is built with [Ast
 
 ## **Demo**
 
-Visit my portfolio at **[https://www.polgubau.com](https://www.polgubau.com/)** to see the project in action!
+Visit my portfolio at **[https://polgubau.com](https://polgubau.com/)** to see the project in action!
 
-## **Screenshots**
+## **Portfolio pages**
 
-![Home Page](https://www.polgubau.com/brand/thumbnail.webp)
+[Home](https://polgubau.com/) · [Blog](https://polgubau.com/blog) · [Projects](https://polgubau.com/projects)
 
-![Blog Page](https://www.polgubau.com/brand/thumbnail-blog.webp)
-
-![Projects Page](https://www.polgubau.com/brand/thumbnail-projects.webp)
+The portrait used in the portfolio and social metadata is the same photograph as the [Doscientos team profile](https://doscientos.es/sobre-nosotros).
 
 ## **Technologies Used**
 

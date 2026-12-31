@@ -37,7 +37,7 @@ const canonicalURL = new URL(pathname, Astro.site);
 const {
   title = metadata.title,
   description = metadata.description,
-  image = "/thumbnail.webp",
+  image = metadata.picture,
   type = "website",
   publishedTime,
   modifiedTime,
@@ -74,7 +74,11 @@ const alternates = alternateLocales.map((l) => ({
 const xDefaultHref = new URL(localizePath(basePath, "en"), Astro.site).href;
 
 const imageURL = new URL(image, Astro.site);
+const isPortrait = imageURL.pathname === metadata.picture;
 const ogImageType = image.endsWith(".png") ? "image/png" : "image/webp";
+const imageWidth = isPortrait ? metadata.pictureWidth : 1200;
+const imageHeight = isPortrait ? metadata.pictureHeight : 630;
+const imageAlt = isPortrait ? metadata.longName : title;
 const keywordsContent = keywords.join(", ");
 
 // Single JSON-LD graph: every node gets a stable `@id` so search engines can
@@ -87,7 +91,8 @@ const articleId = `${canonicalURL.href}#article`;
 const websiteNode = {
   "@type": "WebSite",
   "@id": websiteId,
-  name: metadata.title,
+  name: metadata.longName,
+  alternateName: [metadata.name, "PolGubau"],
   description: metadata.description,
   url: `${siteBase}/`,
   author: { "@id": personId },
@@ -103,11 +108,14 @@ const webPageNode = {
   description,
   isPartOf: { "@id": websiteId },
   about: { "@id": personId },
-  ...(profilePage ? { mainEntity: { "@id": personId } } : {}),
+  ...(profilePage || normalizedPath === "/" ? { mainEntity: { "@id": personId } } : {}),
   inLanguage: localeTag,
   primaryImageOfPage: {
     "@type": "ImageObject",
     url: imageURL.href,
+    width: imageWidth,
+    height: imageHeight,
+    caption: imageAlt,
   },
 };
 
@@ -226,14 +234,14 @@ const graphSchema = {
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
-<meta property="og:site_name" content={metadata.title} />
+<meta property="og:site_name" content={metadata.longName} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={imageURL} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content={String(imageWidth)} />
+<meta property="og:image:height" content={String(imageHeight)} />
 <meta property="og:image:type" content={ogImageType} />
-<meta property="og:image:alt" content={title} />
+<meta property="og:image:alt" content={imageAlt} />
 <meta property="og:locale" content={ogLocale} />
 {
   hasTranslations &&
@@ -264,19 +272,19 @@ const graphSchema = {
 }
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content={isPortrait ? "summary" : "summary_large_image"} />
 <meta name="twitter:site" content="@PolGubau" />
 <meta name="twitter:creator" content="@PolGubau" />
 <meta name="twitter:url" content={canonicalURL} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL} />
-<meta name="twitter:image:alt" content={title} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 <!-- Additional SEO -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content={metadata.title} />
+<meta name="apple-mobile-web-app-title" content={metadata.name} />
 <meta name="format-detection" content="telephone=no" />
 
 <!-- JSON-LD Structured Data -->

@@ -28,6 +28,15 @@ for (const [source, target] of Object.entries(redirects)) {
     assert(filesystemIndex >= 0 && ruleIndex > filesystemIndex, `Case alias must follow filesystem: ${source}`);
   }
 }
+// Keep old public image URLs working, but replace stale artwork with the current portrait.
+for (const source of ["/profile-photo.webp", "/thumbnail.webp", "/thumbnail.png"]) {
+  const matches = routes.filter(r => r.status === 308 && r.src && new RegExp(r.src, 'i').test(source));
+  assert.equal(matches.length, 1, `Expected one portrait redirect for ${source}`);
+  assert.equal(matches[0].headers.Location, "/pol-gubau-amores.webp");
+  assert(!fs.existsSync(path.join('dist', source)), `Retired image still published: ${source}`);
+}
+assert(fs.existsSync('dist/pol-gubau-amores.webp'));
+assert(!routes.some(r => r.status === 308 && r.src && new RegExp(r.src, 'i').test('/pol-gubau-amores.webp')), 'Portrait target must not redirect');
 assert(routes.some(r => r.src === '^/sitemap\\.xml$' && r.dest === '/sitemap-index.xml'));
 assert(fs.existsSync('dist/sitemap-index.xml'));
 console.log(`✔ Validated ${Object.keys(redirects).length} historical redirects and stable sitemap alias.`);

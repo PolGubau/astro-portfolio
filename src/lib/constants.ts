@@ -5,6 +5,18 @@ import npmDownloadsReport from "./npm-stats/npm-downloads.json";
 const githubRepositories = String(githubRepositoriesReport.repositories);
 const npmDownloads = String(npmDownloadsReport.totals.downloads);
 
+// Only the start year is known. Count completed years conservatively, at year-end.
+const now = new Date();
+const softwareStartYear = 2019;
+const experienceYears =
+  now.getUTCFullYear() - softwareStartYear -
+  Number(now.getTime() < Date.UTC(now.getUTCFullYear(), 11, 31));
+
+export const formatThousands = (value: number | string) =>
+  Number(value) >= 1_000
+    ? `${Math.floor(Number(value) / 1_000)}k+`
+    : String(value);
+
 export const paths = {
   projects: path.join(process.cwd(), "src", "content", "projects"),
   blogs: path.join(process.cwd(), "src", "content", "blog"),
@@ -32,6 +44,7 @@ export const metadata = {
 
   npmDownloads,
   githubRepositories,
+  experienceYears,
   vercelViews: "1M+",
 
 };

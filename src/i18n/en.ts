@@ -46,7 +46,8 @@ export const en = {
   "home.hero.intro": "CTO at <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. I build custom software, AI integrations and open-source tools.",
   "home.stats.npm": "npm downloads",
   "home.stats.vercel": "Vercel requests/year",
-  "home.stats.years": "Years of experience",
+  "home.stats.years": "Years building software",
+  "home.stats.contributions": "GitHub contributions · {year}",
   "home.stats.projects": "Public repositories",
 
   // Home sections
@@ -97,9 +98,7 @@ export const en = {
     'My work has taken me from WordPress sites to React applications, and from independent projects to a full-time frontend role at Mesalvo. My university thesis became <a href="/projects/polui" class="text-ink underline underline-offset-4 hover:opacity-70">Pol-UI</a>, a React component library with 150+ components, 62k+ npm downloads, and a 10/10 grade with special distinction from UAB.',
   "about.story.p3":
     'After graduating, I moved to Germany to work closer to Mesalvo\'s headquarters. I later returned to Spain and co-founded <a href="/projects/doscientos" class="text-ink underline underline-offset-4 hover:opacity-70">Doscientos</a>, where I lead engineering for the studio\'s product platform.',
-  "about.stats.years": "Years building",
   "about.stats.npm": "npm downloads",
-  "about.stats.components": "React components",
   "about.stats.projects": "Public repositories",
   "about.beyond.title": "Beyond the screen",
   "about.beyond.caption1": "Interviewed on TV3 about tech & design",

@@ -31,3 +31,6 @@ jobs:
 
       - name: Type-check, build and validate SEO
         run: pnpm build
+
+      - name: Mobile Lighthouse regression checks
+        run: npx --yes @lhci/cli@0.15.1 autorun

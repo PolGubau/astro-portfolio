@@ -23,6 +23,13 @@
       }
     },
     {
+      "src": "/blog/designingLibrary/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/designinglibrary"
+      }
+    },
+    {
       "src": "/_astro/(.*)",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"

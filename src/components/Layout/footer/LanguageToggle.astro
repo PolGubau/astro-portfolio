@@ -4,9 +4,11 @@ import {
   getLocale,
   localizePath,
   stripLocale,
+  useTranslations,
 } from "../../../i18n/utils";
 
 const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 const base = stripLocale(Astro.url.pathname);
 
 // Routes that have explicit locale equivalents beyond EN
@@ -40,7 +42,7 @@ const langs: { locale: Locale; label: string; ariaLabel: string }[] = [
 <div
   class="flex items-center rounded-full border border-ink/10 overflow-hidden text-xs font-medium tracking-wide"
   role="group"
-  aria-label="Language selector"
+  aria-label={t("a11y.language")}
 >
   {
     langs.map(({ locale: l, label, ariaLabel }) =>
@@ -51,9 +53,9 @@ const langs: { locale: Locale; label: string; ariaLabel: string }[] = [
       ) : (
         <a
           href={getTarget(base, l)}
-          aria-label={ariaLabel}
+          aria-label={label + " · " + ariaLabel}
           title={ariaLabel}
-          class="px-2.5 py-1 text-ink/40 hover:text-ink hover:bg-ink/5 transition-colors duration-150"
+          class="px-2.5 py-1 text-ink/70 hover:text-ink hover:bg-ink/5 transition-colors duration-150"
         >
           {label}
         </a>

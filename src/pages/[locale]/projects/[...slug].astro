@@ -112,7 +112,7 @@ const projectSchema = project.data.githubLink
 <MainLayout
   image={`/og/projects/${slug}.png`}
   title={PAGE_TITLE}
-  description={project.data.summary}
+  description={project.data.seoDescription ?? project.data.summary}
   type="article"
   publishedTime={publishedTime}
   modifiedTime={modifiedTime}

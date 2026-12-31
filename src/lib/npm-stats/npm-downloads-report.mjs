@@ -86,7 +86,7 @@ export function parseArguments(args) {
 
 async function getJson(url, fetchImpl) {
   for (let attempt = 0; attempt <= MAX_RATE_LIMIT_RETRIES; attempt += 1) {
-    const response = await fetchImpl(url)
+    const response = await fetchImpl(url, { signal: AbortSignal.timeout(20_000) })
     if (response.ok) return response.json()
     if (response.status !== 429 || attempt === MAX_RATE_LIMIT_RETRIES) {
       throw new Error(`Request failed (${response.status}): ${url}`)
@@ -98,7 +98,7 @@ async function getJson(url, fetchImpl) {
       ? retryAfter * 1_000
       : 2 ** attempt * 1_000
     console.warn(`Rate limited by npm; retrying in ${delay / 1_000}s...`)
-    await sleep(delay)
+    await sleep(Math.min(delay, 30_000))
   }
 }
 

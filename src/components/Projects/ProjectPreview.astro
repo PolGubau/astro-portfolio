@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getLocale, localizePath } from "../../i18n/utils";
+import { getLocale, localizePath, useTranslations } from "../../i18n/utils";
 import {
   getContrastTextColor,
   formatTechnologyName,
@@ -15,10 +15,11 @@ interface Props {
 
 const { project, index } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 const { data, id: rawId } = project;
 const slug = parseProjectId(rawId).slug;
 const { title, summary, color, cover: src, tech, endedAt, client } = data;
-const isFirstLoad = index < 6;
+const isFirstLoad = index < 2;
 const isActive = !endedAt;
 const tags = (tech ?? []).slice(0, 3);
 const titleSize = title.length > 14 ? "text-2xl" : "text-3xl";
@@ -26,7 +27,7 @@ const textColor = getContrastTextColor(color);
 ---
 
 <div
-  class="group project-cascade relative flex h-64 cursor-pointer flex-col overflow-hidden md:h-96"
+  class="group relative flex h-64 cursor-pointer flex-col overflow-hidden md:h-96"
 >
   <a
     href={localizePath(`/projects/${slug}`, locale)}
@@ -36,7 +37,7 @@ const textColor = getContrastTextColor(color);
   >
     <!-- Title: foreground color is selected from the project's luminance. -->
     <header class="absolute top-5 left-5 z-30 flex flex-col gap-2">
-      <h3
+      <h2
         class:list={[
           "font-medium leading-snug",
           titleSize,
@@ -44,7 +45,7 @@ const textColor = getContrastTextColor(color);
         ]}
       >
         {title}
-      </h3>
+      </h2>
       <div class="flex items-center gap-1.5">
         {
           isActive && (
@@ -56,7 +57,7 @@ const textColor = getContrastTextColor(color);
                   textColor === "black" ? "text-black/70" : "text-white/80",
                 ]}
               >
-                Active
+                {t("projects.status.inProgress")}
               </span>
             </span>
           )
@@ -80,18 +81,19 @@ const textColor = getContrastTextColor(color);
     <div class="relative w-[90%] max-h-[58%] md:max-h-[65%] overflow-hidden">
       <Image
         src={src}
-        priority={isFirstLoad}
+        fetchpriority={index === 0 ? "high" : "auto"}
         loading={isFirstLoad ? "eager" : "lazy"}
         alt={title}
-        width={600}
-        height={380}
+        width={800}
+        widths={[320, 480, 600, 800]}
+        sizes="(min-width: 1024px) 440px, (min-width: 768px) 45vw, 90vw"
         class="pointer-events-none w-full scale-[1.0] rounded-t-xl object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
       />
     </div>
 
     <!-- Footer - slides up on hover -->
     <footer
-      class="absolute bottom-0 left-0 right-0 z-10 flex flex-col gap-2 translate-y-full bg-gradient-to-t from-background via-background/70 to-transparent px-5 pb-2 pt-2 transition-transform duration-300 backdrop-blur-md ease-out group-hover:translate-y-0 rounded-t-3xl"
+      class="absolute bottom-0 left-0 right-0 z-10 flex flex-col gap-2 translate-y-full bg-gradient-to-t from-background via-background/70 to-transparent px-5 pb-2 pt-2 transition-transform duration-300 backdrop-blur-md ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 rounded-t-3xl"
     >
       {
         tags.length > 0 && (

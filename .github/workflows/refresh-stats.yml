@@ -1,0 +1,37 @@
+name: Refresh public portfolio statistics
+on:
+  schedule:
+    - cron: '15 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-statistics
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh last-known-good reports
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          pnpm github:repos
+          pnpm github:contributions
+          pnpm npm:downloads || echo "::warning::npm refresh failed; retaining previous report"
+      - name: Commit refreshed public reports
+        run: |
+          git add src/lib/github-stats/*.json src/lib/npm-stats/*.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh public portfolio statistics"
+          git push

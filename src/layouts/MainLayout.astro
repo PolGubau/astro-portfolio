@@ -4,10 +4,10 @@ import BannerLocale from "../components/Layout/BannerLocale.astro";
 import Footer from "../components/Layout/footer/footer.astro";
 import MobileNavbar from "../components/Layout/header/mobile-navbar.astro";
 import Navbar from "../components/Layout/header/navbar.astro";
-import "@polgubau/astro-reveal/styles";
-import { getLocale } from "../i18n/utils";
+import { getLocale, useTranslations } from "../i18n/utils";
 
 const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 
 interface Props {
   title?: string;
@@ -21,6 +21,7 @@ interface Props {
   keywords?: string[];
   noindex?: boolean;
   articleSchema?: boolean;
+  profilePage?: boolean;
 }
 
 const {
@@ -35,6 +36,7 @@ const {
   className,
   noindex,
   articleSchema,
+  profilePage,
 } = Astro.props;
 ---
 
@@ -47,11 +49,9 @@ const {
     <!-- Prevent FOUC: apply stored/system theme before paint -->
     <script is:inline>
       (function () {
-        document.documentElement.classList.add("reveal-ready");
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
+        let stored;
+        try { stored = localStorage.getItem("theme"); } catch {}
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         if (stored === "dark" || (!stored && prefersDark)) {
           document.documentElement.classList.add("dark");
         }
@@ -69,10 +69,11 @@ const {
       locale={locale}
       noindex={noindex}
       articleSchema={articleSchema}
+      profilePage={profilePage}
     />
   </head>
   <body>
-    <main class="flex min-h-screen w-full">
+    <div class="flex min-h-screen w-full">
       <div id="progress"></div>
 
       <div
@@ -81,49 +82,38 @@ const {
           className,
         ]}
       >
+        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[1000] focus:rounded-lg focus:bg-background focus:p-3">{t("a11y.skip")}</a>
         <BannerLocale />
         <Navbar />
-        <slot />
+        <main id="main-content" class="flex-1 w-full min-w-0" tabindex="-1">
+          <slot />
+        </main>
         <Footer />
         <MobileNavbar />
       </div>
-    </main>
+    </div>
     <script>
-      const revealElements =
-        document.querySelectorAll<HTMLElement>("[data-reveal]");
-      let hasRevealed = false;
-
-      revealElements.forEach((element) => {
-        element.addEventListener(
-          "reveal",
-          () => {
-            hasRevealed = true;
-          },
-          { once: true },
-        );
-      });
-
-      function revealAll() {
-        revealElements.forEach((element) => {
-          element.dataset.state = "visible";
-        });
-      }
-
-      window.setTimeout(() => {
-        if (!hasRevealed) revealAll();
-      }, 1_200);
-
-      import("@polgubau/astro-reveal").catch(revealAll);
-
       // Only pull in medium-zoom (and run it) on pages that actually have
       // zoomable content, instead of shipping/executing it on every route.
-      if (document.querySelector(".prose img, [data-zoom]")) {
-        import("medium-zoom").then(({ default: mediumZoom }) => {
-          mediumZoom(".prose img, [data-zoom]", {
-            margin: 16,
-            background: "rgba(0,0,0,0.75)",
-          });
-        });
+      // Load the optional zoom library only after the visitor approaches a photo.
+      const zoomable = Array.from(document.querySelectorAll<HTMLImageElement>(".prose img, img[data-zoom]"));
+      if (zoomable.length) {
+        let loading = false;
+        const loadZoom = () => {
+          if (loading) return;
+          loading = true;
+          observer?.disconnect();
+          import("medium-zoom").then(({ default: mediumZoom }) => {
+            mediumZoom(zoomable, { margin: 16, background: "rgba(0,0,0,0.75)" });
+          }).catch(() => { loading = false; });
+        };
+        const observer = "IntersectionObserver" in window
+          ? new IntersectionObserver((entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) loadZoom();
+            }, { rootMargin: "200px" })
+          : undefined;
+        if (observer) zoomable.forEach((image) => observer.observe(image));
+        else loadZoom();
       }
     </script>
   </body>

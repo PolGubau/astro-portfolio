@@ -22,7 +22,7 @@ const post = Astro.props;
 const { Content } = await render(post);
 
 const time = getReadingTime(post.body ?? "");
-const PAGE_TITLE = `${post.data.title} - ${metadata.name}`;
+const PAGE_TITLE = `${post.data.seoTitle ?? post.data.title} - ${metadata.name}`;
 const publishedTime = post.data.publishedAt.toISOString();
 const modifiedTime = (
   post.data.updatedAt ?? post.data.publishedAt
@@ -32,7 +32,7 @@ const tags = post.data.tags || [];
 
 <MainLayout
   title={PAGE_TITLE}
-  description={post.data.summary}
+  description={post.data.seoDescription ?? post.data.summary}
   image={`/og/blog/${post.id}.png`}
   type="article"
   publishedTime={publishedTime}

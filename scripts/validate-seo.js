@@ -55,20 +55,45 @@ function pathnameExists(pathname) {
 const htmlFiles = walkHtmlFiles(distDir);
 const titleMap = new Map();
 const descMap = new Map();
+const canonicalByPath = new Map();
+const alternatesByPath = new Map();
+const site = "https://polgubau.com";
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf-8");
   const urlPath = urlPathFor(file);
   const isErrorPage = /\/404$/.test(urlPath);
 
+  const mainCount = (html.match(/<main[\s>]/gi) || []).length;
+  if (mainCount !== 1) errors.push(`${urlPath}: expected 1 main landmark, found ${mainCount}`);
   const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
   if (h1Count !== 1) errors.push(`${urlPath}: expected 1 <h1>, found ${h1Count}`);
 
   const canonicalMatches = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/gi)];
   if (canonicalMatches.length !== 1) {
     errors.push(`${urlPath}: expected 1 canonical link, found ${canonicalMatches.length}`);
-  } else if (!canonicalMatches[0][1].startsWith("https://polgubau.com")) {
-    errors.push(`${urlPath}: canonical href is not absolute: ${canonicalMatches[0][1]}`);
+  } else {
+    const expected = new URL(urlPath, site).href;
+    canonicalByPath.set(urlPath, canonicalMatches[0][1]);
+    if (canonicalMatches[0][1] !== expected) {
+      errors.push(`${urlPath}: canonical ${canonicalMatches[0][1]} must equal ${expected}`);
+    }
+  }
+  const robots = html.match(/<meta name="robots" content="([^"]*)"/i)?.[1] ?? "";
+  if (isErrorPage && !robots.includes("noindex")) errors.push(`${urlPath}: error page must be noindex`);
+  if (!isErrorPage && robots.includes("noindex")) errors.push(`${urlPath}: unexpected noindex`);
+  // Check generated internal anchors and asset URLs, not external websites.
+  for (const match of html.matchAll(/<(?:a|img|source|video|link|script)\b[^>]*?\s(?:href|src)="([^"]+)"[^>]*>/gi)) {
+    const raw = match[1].replaceAll("&amp;", "&");
+    if (raw.startsWith("#")) continue;
+    try {
+      const url = new URL(raw, new URL(urlPath, site));
+      if (!["polgubau.com", "www.polgubau.com"].includes(url.hostname)) continue;
+      const asset = decodeURIComponent(url.pathname).replace(/^\/+/, "");
+      if (!pathnameExists(url.pathname) && !fs.existsSync(path.join(distDir, asset))) {
+        errors.push(`${urlPath}: broken internal URL ${raw}`);
+      }
+    } catch { errors.push(`${urlPath}: malformed URL ${raw}`); }
   }
 
   const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
@@ -108,8 +133,11 @@ for (const file of htmlFiles) {
   const hreflangMatches = [
     ...html.matchAll(/<link[^>]*rel="alternate"[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/gi),
   ];
+  const alternatives = new Map();
+  alternatesByPath.set(urlPath, alternatives);
   for (const [, hreflang, href] of hreflangMatches) {
-    if (hreflang === "x-default") continue;
+    if (alternatives.has(hreflang)) errors.push(`${urlPath}: duplicate hreflang ${hreflang}`);
+    alternatives.set(hreflang, href);
     try {
       if (!pathnameExists(new URL(href).pathname)) {
         errors.push(`${urlPath}: hreflang "${hreflang}" points to missing page ${href}`);
@@ -117,6 +145,24 @@ for (const file of htmlFiles) {
     } catch {
       errors.push(`${urlPath}: hreflang "${hreflang}" has a malformed href "${href}"`);
     }
+  }
+}
+
+for (const [urlPath, alternates] of alternatesByPath) {
+  if (/\/404$/.test(urlPath)) continue;
+  const canonical = canonicalByPath.get(urlPath);
+  const ownLang = urlPath.match(/^\/(es|ca)(?:\/|$)/)?.[1] ?? "en";
+  if (alternates.get(ownLang) !== canonical) errors.push(`${urlPath}: missing self-referencing hreflang`);
+  if (!alternates.has("x-default")) errors.push(`${urlPath}: missing x-default`);
+  for (const [lang, href] of alternates) {
+    if (lang === "x-default") continue;
+    try {
+      const target = new URL(href);
+      const targetPath = target.pathname.replace(/\/+$/, "") || "/";
+      if (target.origin !== site || alternatesByPath.get(targetPath)?.get(ownLang) !== canonical) {
+        errors.push(`${urlPath}: non-reciprocal hreflang ${lang}: ${href}`);
+      }
+    } catch { /* malformed URL already reported */ }
   }
 }
 

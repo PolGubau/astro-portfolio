@@ -29,13 +29,13 @@ const navItems = [
 ---
 
 <header
-  class="sticky top-4 z-50 mb-12 flex items-center justify-between max-md:hidden"
+  class="sticky top-0 z-50 mb-8 flex items-center justify-between rounded-b-xl bg-background/98 py-3 max-md:hidden"
 >
   <a href={localizePath("/", locale)} aria-label={t("nav.home")}><LogoPill /></a>
 
   <nav
     aria-label={t("a11y.primaryNavigation")}
-    class="flex items-center rounded-full bg-background/10 backdrop-blur-sm p-1"
+    class="flex items-center rounded-full p-1"
   >
     {
       navItems.map(({ path, name }) => {
@@ -45,6 +45,7 @@ const navItems = [
           <a
             href={localizePath(path, locale)}
             aria-current={isActive ? "page" : undefined}
+            data-astro-prefetch="hover" data-press
             class:list={[
               "rounded-full px-4 py-1 text-sm transition-all duration-200",
               {

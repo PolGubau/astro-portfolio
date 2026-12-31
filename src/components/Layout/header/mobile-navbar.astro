@@ -43,16 +43,18 @@ const navItems = [
           <a
             href={localizePath(path, locale)}
             aria-current={isActive ? "page" : undefined}
+            data-astro-prefetch="hover" data-press
             class:list={[
-              "flex min-h-12 min-w-0 items-center justify-center flex-col gap-1 rounded-xl px-1 py-1.5 transition-colors duration-200",
+              "relative isolate flex min-h-12 min-w-0 items-center justify-center flex-col gap-1 rounded-xl px-1 py-1.5 transition-colors duration-200",
               {
-                "bg-ink/8 text-ink font-medium": isActive,
+                "text-ink font-medium": isActive,
               },
               {
                 "text-ink/70 hover:bg-ink/5 hover:text-ink": !isActive,
               },
             ]}
           >
+            {isActive && <span class="mobile-tab-indicator absolute inset-0 -z-10 rounded-xl bg-ink/8" aria-hidden="true" />}
             <Icon name={icon} class="size-[18px] shrink-0" aria-hidden="true" />
             <span class="text-[11px] leading-tight text-center">{name}</span>
           </a>

@@ -52,6 +52,11 @@ export const ca: Record<UiKey, string> = {
   "home.stats.projects": "Repositoris públics",
 
   // Home sections
+  "home.lab.all": "Veure experiments",
+  "ui.play": "Reprodueix l’animació",
+  "ui.pause": "Pausa l’animació",
+  "home.feature.doscientos": "Plataforma de producte, backoffice i paquets compartits.",
+  "home.feature.polui": "Biblioteca de React amb més de 150 components accessibles.",
   "home.work.title": "Projectes seleccionats",
   "home.work.all": "Veure projectes",
   "home.writing.all": "Veure articles",

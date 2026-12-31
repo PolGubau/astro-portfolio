@@ -13,8 +13,8 @@ const posts = getBlogs(3);
   {locale !== "en" && <p class="text-sm text-ink/70">{t("blog.notice")}</p>}
   <ul class="divide-y divide-ink/10">
     {posts.map((post) => (
-      <li><a href={`/blog/${post.id}`} lang="en" class="block py-3 hover:underline underline-offset-4">
-        <h3 class="font-medium">{post.data.title}</h3>
+      <li data-reveal="bottom"><a href={`/blog/${post.id}`} lang="en" class="group block rounded-md py-3 hover:bg-ink/3 transition-colors">
+        <h3 class="font-medium group-hover:underline underline-offset-4">{post.data.title}</h3>
         <p class="mt-1 text-sm text-ink/70 line-clamp-2">{post.data.summary}</p>
       </a></li>
     ))}

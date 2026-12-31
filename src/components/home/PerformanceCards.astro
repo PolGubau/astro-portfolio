@@ -21,15 +21,15 @@ const cards = [
 ];
 ---
 
-<section class="flex flex-col gap-6">
-  <header class="flex flex-col gap-2">
+<section class="flex flex-col gap-4">
+  <header class="flex flex-col gap-1">
     <h2 class="text-xl md:text-2xl font-medium">{t("home.perf.title")}</h2>
-    <p class="text-ink/70">{t("home.perf.subtitle")}</p>
+    <p class="text-sm text-ink/70">{t("home.perf.subtitle")}</p>
   </header>
-  <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <ul class="grid grid-cols-2 gap-2 sm:gap-3">
     {cards.map(({ src, alt }) => (
-      <li>
-        <Image src={src} alt={alt} widths={[360, 480, 720, 960]} sizes="(min-width: 1024px) 460px, (min-width: 640px) 45vw, 94vw" width={960} loading="lazy" decoding="async" format="webp" class="w-full aspect-[16/10] object-cover object-top rounded-xl border border-ink/15" data-zoom />
+      <li data-motion="media">
+        <Image src={src} alt={alt} widths={[360, 480, 720, 960]} sizes="(min-width: 1024px) 460px, 44vw" width={960} loading="lazy" decoding="async" format="webp" class="w-full aspect-video object-cover object-top rounded-xl border border-ink/15" data-zoom />
       </li>
     ))}
   </ul>

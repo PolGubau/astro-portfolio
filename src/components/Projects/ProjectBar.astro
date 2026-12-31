@@ -4,7 +4,6 @@ import { getLocale, useTranslations } from "../../i18n/utils";
 import type { ProjectMetadata } from "../../lib/utils";
 import GithubIcon from "../icons/GithubIcon.astro";
 import NpmIcon from "../icons/NpmIcon.astro";
-import SearchIcon from "../icons/SearchIcon.astro";
 
 interface Props {
   project: ProjectMetadata;
@@ -16,16 +15,15 @@ const t = useTranslations(locale);
 ---
 
 <div
-  class="fixed bottom-20 md:bottom-4 inset-x-0 flex justify-center px-4 pointer-events-none"
+  class="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-4 inset-x-0 flex justify-center px-4 pointer-events-none"
   id="project-bar"
 >
   <div
-    class="pointer-events-auto flex w-fit max-w-[calc(100vw-2rem)] items-center justify-between gap-4 md:gap-8 rounded-xl p-1 shadow-lg backdrop-blur bg-white/80 dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-700"
-    style={{ backgroundColor: data.color ?? "#808080" }}
+    class="pointer-events-auto flex w-fit max-w-[calc(100vw-2rem)] items-center justify-between gap-2 md:gap-6 rounded-2xl p-1 shadow-lg backdrop-blur bg-background/95 border border-ink/15"
   >
-    <h2 class="pl-2 font-semibold text-xl text-black/80">{data.title}</h2>
+    <h2 class="min-w-0 truncate pl-2 font-medium text-sm md:text-base text-ink">{data.title}</h2>
 
-    <ul class="flex items-center gap-1">
+    <ul class="flex shrink-0 items-center gap-0.5">
       <!-- Share button - native share API on mobile, clipboard fallback on desktop -->
       <li>
         <button
@@ -33,7 +31,7 @@ const t = useTranslations(locale);
           type="button"
           aria-label={t("bar.share")}
           title={t("bar.share")}
-          class="group relative flex items-center gap-1.5 cursor-pointer rounded-lg px-2.5 py-2 text-black/60 transition-all hover:bg-black/15"
+          class="group relative flex min-h-11 min-w-11 items-center justify-center gap-1 cursor-pointer rounded-xl px-2 text-ink/75 transition-colors hover:bg-ink/10"
         >
           <Icon
             name="lucide:share-2"
@@ -59,7 +57,7 @@ const t = useTranslations(locale);
               title="NPM"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex aspect-square rounded-lg p-2 text-black/60 transition-all hover:bg-black/15"
+              class="flex size-11 items-center justify-center rounded-xl text-ink/75 transition-colors hover:bg-ink/10"
             >
               <NpmIcon width={16} height={16} />
             </a>
@@ -74,7 +72,7 @@ const t = useTranslations(locale);
               title="GitHub"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex aspect-square rounded-lg p-2 text-black/60 transition-all hover:bg-black/15"
+              class="flex size-11 items-center justify-center rounded-xl text-ink/75 transition-colors hover:bg-ink/10"
             >
               <GithubIcon width={16} height={16} />
             </a>
@@ -89,10 +87,9 @@ const t = useTranslations(locale);
               title={t("bar.visitProject")}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex aspect-square rounded-lg bg-black/20 p-2 transition-all hover:bg-black/30"
-              style={{ color: data.color ?? "#808080" }}
+              class="flex size-11 items-center justify-center rounded-xl bg-ink text-background transition-opacity hover:opacity-85"
             >
-              <SearchIcon width={16} height={16} class="text-foreground" />
+              <Icon name="lucide:arrow-up-right" class="size-4" aria-hidden="true" />
             </a>
           </li>
         )

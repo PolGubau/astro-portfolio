@@ -53,6 +53,9 @@ const itemListSchema = {
         {t("projects.heading")}
       </h1>
       <p class="text-ink/60">{t("projects.subtitle")}</p>
+      <a href={metadata.links.email} class="w-fit text-sm font-medium underline underline-offset-4 hover:text-ink/70">
+        {t("about.contact.title")}
+      </a>
     </header>
     <ProjectsList projects={projects} />
   </div>

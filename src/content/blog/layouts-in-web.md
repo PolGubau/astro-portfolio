@@ -1,6 +1,6 @@
 ---
 title: "Designing rich interfaces with React: layout, components and UX"
-seoTitle: "Design Rich Interfaces with React: Practical UI Layout"
+seoTitle: "Design Rich React Interfaces: UI Layout"
 seoDescription: "Design scalable React interfaces with reusable layouts, accessible controls, responsive grids, meaningful states and component composition."
 publishedAt: "2023-10-27"
 updatedAt: "2026-12-31"

@@ -40,8 +40,8 @@ export const es: Record<UiKey, string> = {
   "seo.home.description": "Cofundador y CTO de Doscientos en Barcelona. Desarrollo software a medida, integraciones de IA, productos web y móviles y herramientas open source.",
 
   // Home hero
-  "home.hero.title": "Construyo software, productos y negocios.",
-  "home.hero.intro": "Cofundador y CTO de <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Ingeniero de software especializado en producto, software a medida e integraciones de IA. Desde Mataró, Barcelona.",
+  "home.hero.title": "Ingeniero de software para empresas",
+  "home.hero.intro": "Cofundador y CTO de <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Creo aplicaciones web y móviles a medida y las conecto con herramientas de IA. Desde Mataró, Barcelona.",
   "home.stats.npm": "Descargas de paquetes npm",
   "home.stats.vercel": "Peticiones Vercel/año",
   "home.stats.years": "Años de experiencia",
@@ -115,27 +115,26 @@ export const es: Record<UiKey, string> = {
   "ui.heading": "Experimentos",
   "ui.subtitle":
     "Componentes de UI y animaciones, interacciones, movimiento y patrones creativos.",
-  "ui.meta.title":
-    "Experimentos de UI - Animaciones y motion con React por Pol Gubau",
+  "ui.meta.title": "Experimentos UI y animaciones React | Pol Gubau",
   "ui.meta.description":
     "Experimentos de UI interactivos y animaciones hechos con React: microinteracciones, motion design y patrones creativos por Pol Gubau Amores.",
 
   // Blog index page
-  "blog.heading": "Artículos",
-  "blog.subtitle": "Artículos técnicos sobre desarrollo web y diseño",
+  "blog.heading": "Artículos de desarrollo frontend",
+  "blog.subtitle": "Guías de React y TypeScript y lecciones sobre sistemas de diseño y rendimiento web.",
   "blog.notice": "Los artículos están escritos en inglés.",
-  "blog.meta.title":
-    "Blog - Artículos de React, TypeScript y frontend por Pol Gubau",
-  "blog.meta.description": "Artículos técnicos de ingeniería de software, React, TypeScript, rendimiento web y sistemas de diseño por Pol Gubau Amores.",
+  "blog.meta.title": "Artículos frontend: React y TypeScript | Pol Gubau",
+  "blog.meta.description": "Artículos de desarrollo frontend de Pol Gubau Amores. Guías de React y TypeScript, sistemas de diseño y un caso práctico de migración de Next.js a Astro.",
   "blog.filter.all": "Todos",
+  "blog.subscribe": "Suscríbete por RSS",
   "blog.filter.empty": "Todavía no hay artículos con esta etiqueta.",
 
   // Projects index page
-  "projects.heading": "Proyectos",
+  "projects.heading": "Proyectos de ingeniería de software",
   "projects.subtitle":
-    "Una selección de trabajo en web, móvil, open source y freelance.",
+    "Explora el software que he desarrollado, desde una app para un festival y un backoffice empresarial hasta componentes React de código abierto.",
   "projects.similar": "Proyectos similares",
-  "projects.meta.title": "Proyectos de software y producto | Pol Gubau",
+  "projects.meta.title": "Proyectos de ingeniería de software | Pol Gubau",
   "projects.meta.description": "Proyectos de ingeniería de Pol Gubau: software empresarial a medida, aplicaciones web y móviles, sistemas de diseño y herramientas open source.",
   "projects.status.inProgress": "En progreso",
   "projects.links.visit": "Visitar proyecto",

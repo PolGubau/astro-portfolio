@@ -1,7 +1,7 @@
 ---
 title: "Next.js App Router file conventions: pages, layouts and route handlers"
-seoTitle: "Next.js App Router File Conventions (with Examples)"
-seoDescription: "Learn how page.tsx, layout.tsx, loading.tsx, error.tsx, route.ts and dynamic segments work in the Next.js App Router."
+seoTitle: "Next.js App Router File Conventions"
+seoDescription: "Learn how page.tsx, layout.tsx, loading.tsx, error.tsx, route.ts and dynamic segments work together in the Next.js App Router."
 publishedAt: "2023-10-29"
 updatedAt: "2026-12-31"
 summary: "A practical reference for structuring an App Router project and choosing the right special file."

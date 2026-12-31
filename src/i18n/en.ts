@@ -38,8 +38,8 @@ export const en = {
   "seo.home.description": "Co-founder and CTO of Doscientos in Barcelona. I build custom software, AI integrations, accessible web and mobile products, and open-source tools.",
 
   // Home hero
-  "home.hero.title": "I build software, products and businesses.",
-  "home.hero.intro": "Co-founder & CTO at <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Software engineer focused on custom business software, product engineering and AI integrations. Based in Mataró, Barcelona.",
+  "home.hero.title": "Software engineer building tools for businesses",
+  "home.hero.intro": "Co-founder and CTO at <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. I build custom web and mobile apps and connect them with AI tools. Based in Mataró, Barcelona.",
   "home.stats.npm": "Package downloads on npm",
   "home.stats.vercel": "Vercel requests/year",
   "home.stats.years": "Years of experience",
@@ -78,7 +78,7 @@ export const en = {
 
   // About page
   "about.role": "Co-founder & CTO · Mataró, Barcelona",
-  "about.hero": "I combine software engineering, product design and business operations. As co-founder and CTO of <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>, I lead the technical direction of custom software, integrations and AI-assisted workflows for businesses.",
+  "about.hero": "I build software, design products and help businesses run smoothly. At <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>, I lead the engineering team. We build custom software and connect it with AI tools.",
   "about.story.title": "The story so far",
   "about.story.p1":
     "I started out in graphic design, creating brand identities for startups and photographing cars for dealerships. Building websites for my own projects sparked my interest in development, so I taught myself to code.",
@@ -117,21 +117,21 @@ export const en = {
     "Interactive UI experiments and animations built with React - micro-interactions, motion design, and creative patterns by Pol Gubau Amores.",
 
   // Blog index page
-  "blog.heading": "Writing",
-  "blog.subtitle": "Technical articles on web development and design",
+  "blog.heading": "Frontend development articles",
+  "blog.subtitle": "Guides on React and TypeScript, plus lessons from building design systems and making websites faster.",
   "blog.notice": "",
-  "blog.meta.title":
-    "Blog - React, TypeScript & Frontend Articles by Pol Gubau",
-  "blog.meta.description": "Technical articles on software engineering, React, TypeScript, web performance and design systems by Pol Gubau Amores.",
+  "blog.meta.title": "Frontend Articles: React & TypeScript | Pol Gubau",
+  "blog.meta.description": "Frontend development articles by Pol Gubau Amores. Explore React and TypeScript guides, design systems and a case study on moving from Next.js to Astro.",
   "blog.filter.all": "All",
+  "blog.subscribe": "Subscribe via RSS",
   "blog.filter.empty": "No articles with this tag yet.",
 
   // Projects index page
-  "projects.heading": "Projects",
+  "projects.heading": "Software engineering projects",
   "projects.subtitle":
-    "A selection of work across web, mobile, open source and freelance.",
+    "Explore the software I’ve built, from a festival app and a business backoffice to open-source React components.",
   "projects.similar": "Similar Projects",
-  "projects.meta.title": "Software & Product Engineering Projects | Pol Gubau",
+  "projects.meta.title": "Software Engineering Projects | Pol Gubau Amores",
   "projects.meta.description": "Selected software engineering projects by Pol Gubau: custom business platforms, web and mobile apps, design systems and open-source tools.",
   "projects.status.inProgress": "In Progress",
   "projects.links.visit": "Visit Project",

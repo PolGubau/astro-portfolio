@@ -1,6 +1,6 @@
 ---
 title: "What is Next.js? React framework explained with examples"
-seoTitle: "What Is Next.js? React Framework, SSR and App Router"
+seoTitle: "What Is Next.js? React, SSR and App Router"
 seoDescription: "Learn what Next.js is, how it differs from React, when to use SSR or static rendering, and how to build a simple App Router page."
 publishedAt: "2023-10-29"
 updatedAt: "2026-12-31"

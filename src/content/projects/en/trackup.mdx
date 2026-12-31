@@ -1,6 +1,8 @@
 ---
 title: "Trackup"
-seoTitle: "Trackup: Adaptive Workout Tracking App"
+seoTitle: "TrackUp Fitness App: Next.js Frontend Case Study"
+seoDescription: "TrackUp fitness tracking application: frontend implementation with Next.js, React, SWR and reusable UI components, in collaboration with a Spring backend."
+updatedAt: "2026-12-31"
 startedAt: "2023-07-30"
 endedAt: "2024-04-03"
 category: "web"
@@ -88,3 +90,7 @@ As the lead frontend developer, I took charge of crafting the user interface and
 Our collaboration extends beyond individual contributions to encompass a shared vision for TrackUp. By combining our strengths in frontend and backend development, we have created a holistic fitness app that seamlessly integrates frontend elegance with backend robustness. Together, we are dedicated to continuously improving TrackUp and providing users with the best possible workout tracking experience.
 
 Experience the future of fitness with TrackUp. Visit [our website](https://www.trackup.es) to start your personalized training journey today!
+
+## Architecture and responsibilities
+
+TrackUp separated the frontend from the backend. The frontend used Next.js and React, with SWR for fetching data and Tailwind CSS and Pol-UI for presentation; the backend was maintained by Gerard Martinez with Spring and PostgreSQL. That separation made the contract between the interface and the API particularly important: loading states, validation and clear feedback belong in the UI while persistence and business rules stay on the backend. Read the [Next.js introduction](/blog/what-is-nextjs) and [Pol-UI case study](/projects/polui) for the reusable building blocks.

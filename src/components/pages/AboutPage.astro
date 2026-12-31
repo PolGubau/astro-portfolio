@@ -54,6 +54,15 @@ const t = useTranslations(locale);
       <p set:html={t("about.story.p1")} />
       <p set:html={t("about.story.p2")} />
       <p set:html={t("about.story.p3")} />
+      <p>
+        {locale === "ca" ? (
+          <>Pots veure exemples de la meva feina als <a class="underline" href="/ca/projects">projectes</a>, des d'eines de codi obert fins a aplicacions web, i llegir les meves <a class="underline" href="/ca/blog">guies tècniques</a>.</>
+        ) : locale === "es" ? (
+          <>Puedes ver ejemplos de mi trabajo en los <a class="underline" href="/es/projects">proyectos</a>, desde herramientas de código abierto hasta aplicaciones web, y leer mis <a class="underline" href="/es/blog">guías técnicas</a>.</>
+        ) : (
+          <>Explore my <a class="underline" href="/projects">projects</a>, from open-source tools to web applications, and read my <a class="underline" href="/blog">technical guides</a>.</>
+        )}
+      </p>
     </section>
 
     <!-- Stats -->

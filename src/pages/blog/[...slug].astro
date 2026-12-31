@@ -70,6 +70,11 @@ const tags = post.data.tags || [];
           </svg>
           {formatDate(post.data.publishedAt)}
         </time>
+        {post.data.updatedAt && (
+          <span class="text-ink/60">
+            Updated <time datetime={modifiedTime}>{formatDate(post.data.updatedAt)}</time>
+          </span>
+        )}
 
         {
           time && (
@@ -117,6 +122,13 @@ const tags = post.data.tags || [];
         <Content />
       </MdLayout>
 
+      <aside class="mt-8 rounded-xl border border-ink/10 p-4 sm:p-5">
+        <h2 class="font-semibold text-lg text-ink">About the author</h2>
+        <p class="mt-2 text-sm text-ink/70">
+          <a class="font-medium text-ink hover:underline" href="/about">Pol Gubau</a> is a software developer and CTO at Doscientos, working on web applications, automation and open-source tools.
+          Explore <a class="font-medium text-ink hover:underline" href="/projects">his projects</a> and practical examples.
+        </p>
+      </aside>
       <SimilarBlogs blog={post} />
     </article>
   </section>

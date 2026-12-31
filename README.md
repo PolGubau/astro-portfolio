@@ -67,3 +67,16 @@ This project is licensed under the MIT License - see the [LICENSE.md](https://gi
 - **GitHub:** [https://github.com/PolGubau](https://github.com/PolGubau)
 
 Thanks for reading, have a nice day! 🌞
+
+### Historical SEO routes
+
+The main domain's exact 308 redirects are documented in `scripts/seo-redirects.json`
+and checked against the generated static pages in the build. Retired content with
+no relevant replacement intentionally returns 404; do not blanket-redirect it to
+the homepage. The stable `/sitemap.xml` path serves the generated sitemap index.
+
+`scripts/seo-legacy-hosts.json` documents the separately deployed Vercel
+project-level redirect rules for the old blog and www hosts. Publish those rules
+only after the matching destinations on the canonical domain are live. Unique
+historical articles, projects and assets on www stay available at their original
+paths; the migration does not remove them.

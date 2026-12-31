@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import me from "../../../assets/media/me.webp";
 import { getLocale, localizePath, useTranslations } from "../../../i18n/utils";
 import { metadata } from "../../../lib/constants";
 
@@ -18,29 +20,35 @@ const stats = [
     value: formattedNpmDownloads,
     label: t("home.stats.npm"),
   },
-  { value: metadata.vercelViews, label: t("home.stats.vercel") },
+  { value: "150+", label: t("about.stats.components") },
   { value: formattedGitHubRepositories, label: t("home.stats.projects") },
 ];
 ---
 
-<header class="flex flex-col gap-8 py-12 md:py-16">
-  <div class="flex flex-col items-start gap-4 max-w-3xl">
-    <a href={localizePath("/about", locale)} class="text-sm font-medium text-ink/70 hover:text-ink">{metadata.longName}</a>
-    <h1 class="text-4xl md:text-5xl text-balance font-medium leading-[1.05]">
+<header class="flex flex-col gap-7 pt-8 pb-10 md:pt-12 md:pb-14">
+  <div class="flex max-w-3xl flex-col items-start gap-4">
+    <a href={localizePath("/about", locale)} class="group inline-flex items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4">
+      <Image src={me} alt="" format="avif" width={72} height={72} loading="eager" class="size-11 shrink-0 rounded-full bg-ink/10 object-cover" />
+      <span class="flex flex-col">
+        <span class="text-sm font-medium text-ink group-hover:underline underline-offset-4">{metadata.longName}</span>
+        <span class="text-xs text-ink/65">{t("home.hero.location")}</span>
+      </span>
+    </a>
+    <h1 class="text-4xl md:text-5xl text-balance font-medium leading-[1.08] tracking-tight">
       {t("home.hero.title")}
     </h1>
-    <p class="text-base md:text-lg text-ink/70 max-w-xl text-pretty" set:html={t("home.hero.intro")} />
-    <div class="flex flex-wrap gap-3 pt-1">
+    <p class="max-w-xl text-base leading-relaxed md:text-lg text-ink/75 text-pretty" set:html={t("home.hero.intro")} />
+    <div class="flex flex-wrap gap-2.5 pt-1">
       <a href={localizePath("/projects", locale)} data-astro-prefetch="hover" class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-background hover:opacity-85">{t("home.hero.work")}</a>
       <a href={metadata.links.email} class="rounded-full border border-ink/20 px-4 py-2 text-sm font-medium hover:bg-ink/5">{t("about.contact.title")}</a>
     </div>
   </div>
 
-  <dl class="flex flex-wrap items-center gap-2">
+  <dl class="grid max-w-xl grid-cols-3 gap-x-3 border-t border-ink/10 pt-5 sm:gap-x-6">
     {stats.map(({ value, label }) => (
-      <div class="inline-flex items-center gap-2 rounded-lg bg-ink/5 px-3 py-2">
-        <dt class="order-2 text-xs text-ink/70">{label}</dt>
-        <dd class="order-1 text-base md:text-lg font-medium tabular-nums">{value}</dd>
+      <div class="flex min-w-0 flex-col gap-1">
+        <dt class="order-2 text-xs leading-snug text-ink/70">{label}</dt>
+        <dd class="order-1 text-lg font-medium tabular-nums md:text-2xl">{value}</dd>
       </div>
     ))}
   </dl>

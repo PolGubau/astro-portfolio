@@ -38,15 +38,18 @@ export const en = {
   "seo.home.description": "Co-founder and CTO of Doscientos in Barcelona. I build custom software, AI integrations, accessible web and mobile products, and open-source tools.",
 
   // Home hero
-  "home.hero.title": "Software engineer building tools for businesses",
-  "home.hero.intro": "Co-founder and CTO at <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. I build custom web and mobile apps and connect them with AI tools. Based in Mataró, Barcelona.",
-  "home.stats.npm": "Package downloads on npm",
+  "home.hero.title": "Software engineer & founder",
+  "home.hero.location": "Mataró, Barcelona",
+  "home.hero.intro": "CTO at <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. I build custom software, AI integrations and open-source tools.",
+  "home.stats.npm": "npm downloads",
   "home.stats.vercel": "Vercel requests/year",
   "home.stats.years": "Years of experience",
   "home.stats.projects": "Public repositories",
 
   // Home sections
   "home.work.title": "Selected projects",
+  "home.work.all": "All projects",
+  "home.writing.all": "All articles",
   "home.viewAll": "View all",
   "home.side.title": "Side projects",
   "home.side.downloads": "downloads",

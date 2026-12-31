@@ -40,15 +40,18 @@ export const ca: Record<UiKey, string> = {
   "seo.home.description": "Cofundador i CTO de Doscientos a Barcelona. Desenvolupo programari a mida, integracions d’IA, productes web i mòbils i eines de codi obert.",
 
   // Home hero
-  "home.hero.title": "Enginyer de programari per a empreses",
-  "home.hero.intro": "Cofundador i CTO de <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Creo aplicacions web i mòbils a mida i les connecto amb eines d’IA. Des de Mataró, Barcelona.",
-  "home.stats.npm": "Descàrregues de paquets npm",
+  "home.hero.title": "Enginyer de programari i fundador",
+  "home.hero.location": "Mataró, Barcelona",
+  "home.hero.intro": "CTO a <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Creo programari a mida, integracions d’IA i eines de codi obert.",
+  "home.stats.npm": "Descàrregues npm",
   "home.stats.vercel": "Peticions Vercel/any",
   "home.stats.years": "Anys d'experiència",
   "home.stats.projects": "Repositoris públics",
 
   // Home sections
   "home.work.title": "Projectes seleccionats",
+  "home.work.all": "Veure projectes",
+  "home.writing.all": "Veure articles",
   "home.viewAll": "Veure-ho tot",
   "home.side.title": "Projectes personals",
   "home.side.downloads": "descàrregues",

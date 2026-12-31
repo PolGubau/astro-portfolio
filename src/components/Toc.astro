@@ -29,7 +29,7 @@ const filtered = headings.filter((h) => h.depth <= 3);
             depth === 2 ? "w-7" : "w-4",
           ]}
         />
-        <span class="toc-tooltip pointer-events-none absolute left-11 z-50 whitespace-nowrap rounded-md bg-ink px-2.5 py-1 text-xs text-background opacity-0 shadow-md transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-1">
+        <span class="toc-tooltip pointer-events-none absolute right-11 z-50 w-max max-w-72 whitespace-normal rounded-md bg-ink px-2.5 py-1 text-xs text-background invisible opacity-0 shadow-md transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100">
           {text}
         </span>
       </a>

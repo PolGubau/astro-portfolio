@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -25,6 +25,7 @@ function parseArguments(args) {
 export async function getPublicRepositoryCount(user, fetchImpl = fetch) {
   const response = await fetchImpl(`https://api.github.com/users/${encodeURIComponent(user)}`, {
     headers: { Accept: 'application/vnd.github+json' },
+    signal: AbortSignal.timeout(15_000),
   })
   if (!response.ok) throw new Error(`GitHub API request failed (${response.status}).`)
 
@@ -44,6 +45,13 @@ async function main() {
     repositories = await getPublicRepositoryCount(options.user)
     source = 'github'
   } catch (error) {
+    try {
+      const previous = JSON.parse(await readFile(resolve(options.output), 'utf8'))
+      if (previous.source === 'github' && Number.isSafeInteger(previous.repositories)) {
+        console.warn(`${error.message} Preserving last successful repository report.`)
+        return
+      }
+    } catch {}
     console.warn(`${error.message} Using fallback of ${options.fallback}.`)
   }
 

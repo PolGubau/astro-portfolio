@@ -56,11 +56,11 @@ const iconMap: Record<Icons, (props: Record<string, unknown>) => unknown> = {
 
 <header class="flex flex-col gap-2">
   <a
-    title="Back to projects"
+    title={t("a11y.backProjects")}
     href={localizePath("/projects", locale)}
     class="text-ink/50 hover:text-ink transition-colors text-sm"
   >
-    ← Back
+    ← {t("a11y.back")}
   </a>
 
   <!-- Hero card -->
@@ -74,11 +74,12 @@ const iconMap: Record<Icons, (props: Record<string, unknown>) => unknown> = {
       class="absolute right-0 top-0 h-full w-auto max-w-[50%] object-cover object-left opacity-70 md:opacity-100"
       style={{ mixBlendMode: "multiply" }}
       src={p.data.cover}
-      priority
+      fetchpriority="high"
       loading="eager"
       alt={p.data.title}
-      width={480}
-      height={360}
+      width={640}
+      widths={[240, 480, 640]}
+      sizes="(min-width: 1024px) 460px, 50vw"
     />
 
     <!-- Right-side gradient so text stays readable -->

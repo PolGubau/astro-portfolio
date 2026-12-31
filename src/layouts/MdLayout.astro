@@ -1,4 +1,6 @@
 ---
+import { getLocale, useTranslations } from "../i18n/utils";
+const t = useTranslations(getLocale(Astro.currentLocale));
 type Props = {
   backTo?: string;
 };
@@ -80,34 +82,34 @@ const { backTo } = Astro.props;
 </div>
 <nav class="flex items-center justify-between mt-8">
   <a
-    title="Return Back"
+    title={t("a11y.back")}
     href={backTo ?? "/"}
     class="text-ink/50 hover:text-ink transition-colors text-sm"
   >
-    ← Back
+    ← {t("a11y.back")}
   </a>
 
   <div class="flex items-center gap-3">
     <button
       id="md-share-btn"
       type="button"
-      aria-label="Share this page"
-      title="Share"
+      aria-label={t("a11y.sharePage")}
+      title={t("bar.share")}
       class="flex items-center gap-1.5 text-sm text-ink/50 hover:text-ink transition-colors cursor-pointer"
     >
-      <span class="md-share-default" aria-hidden="true">Share ↗</span>
+      <span class="md-share-default" aria-hidden="true">{t("bar.share")} ↗</span>
       <span class="md-share-done hidden text-emerald-600" aria-hidden="true"
-        >Copied ✓</span
+        >{t("bar.copied")} ✓</span
       >
     </button>
 
     <button
       id="to-top-btn"
       type="button"
-      aria-label="Scroll to top"
+      aria-label={t("a11y.top")}
       class="cursor-pointer text-sm text-ink/50 hover:text-ink transition-colors"
     >
-      <span aria-hidden="true">↑ Top</span>
+      <span aria-hidden="true">↑ {t("a11y.top")}</span>
     </button>
   </div>
 </nav>

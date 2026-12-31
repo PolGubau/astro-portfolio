@@ -1,11 +1,9 @@
 ---
-import { getLocale, useTranslations } from "../../../i18n/utils";
+import { getLocale, localizePath, useTranslations } from "../../../i18n/utils";
 import { metadata } from "../../../lib/constants";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-const [heroTitleLead, ...heroTitleRestParts] = t("home.hero.title").split(", ");
-const heroTitleRest = heroTitleRestParts.join(", ");
 const npmDownloads = Number(metadata.npmDownloads);
 const formattedNpmDownloads = new Intl.NumberFormat(locale).format(
   npmDownloads,
@@ -19,57 +17,31 @@ const stats = [
   {
     value: formattedNpmDownloads,
     label: t("home.stats.npm"),
-    npmDownloads,
   },
-  { value: "1M+", label: t("home.stats.vercel") },
+  { value: metadata.vercelViews, label: t("home.stats.vercel") },
   { value: formattedGitHubRepositories, label: t("home.stats.projects") },
 ];
 ---
 
 <header class="flex flex-col gap-8 py-12 md:py-16">
   <div class="flex flex-col items-start gap-4 max-w-3xl">
-    <h1
-      data-reveal="bottom"
-      data-speed="fast"
-      data-easing="soft"
-      class="text-4xl md:text-5xl text-balance font-medium leading-[0.98]"
-    >
-      <span class="md:block">{heroTitleLead},</span>{" "}
-      <span class="md:block">{heroTitleRest}</span>
+    <a href={localizePath("/about", locale)} class="text-sm font-medium text-ink/70 hover:text-ink">{metadata.longName}</a>
+    <h1 class="text-4xl md:text-5xl text-balance font-medium leading-[1.05]">
+      {t("home.hero.title")}
     </h1>
-    <p
-      data-reveal="bottom"
-      data-delay="120"
-      data-easing="soft"
-      class="text-base md:text-lg text-ink/60 max-w-xl text-balance"
-      set:html={t("home.hero.intro")}
-    />
+    <p class="text-base md:text-lg text-ink/70 max-w-xl text-pretty" set:html={t("home.hero.intro")} />
+    <div class="flex flex-wrap gap-3 pt-1">
+      <a href={localizePath("/projects", locale)} data-astro-prefetch="hover" class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-background hover:opacity-85">{t("home.hero.work")}</a>
+      <a href={metadata.links.email} class="rounded-full border border-ink/20 px-4 py-2 text-sm font-medium hover:bg-ink/5">{t("about.contact.email")}</a>
+    </div>
   </div>
 
-  <div
-    data-reveal="bottom"
-    data-delay="200"
-    data-easing="soft"
-    class="flex flex-wrap items-center gap-2"
-  >
-    {
-      stats.map(({ value, label, npmDownloads }) => (
-        <div class="inline-flex items-center gap-2 rounded-lg bg-ink/5 px-3 py-2">
-          {typeof npmDownloads === "number" ? (
-            <span
-              data-npm-downloads
-              data-value={npmDownloads}
-              data-locale={locale}
-              class="text-base md:text-lg font-medium tabular-nums"
-            >
-              {value}
-            </span>
-          ) : (
-            <span class="text-base md:text-lg font-medium">{value}</span>
-          )}
-          <span class="text-xs text-ink/55">{label}</span>
-        </div>
-      ))
-    }
-  </div>
+  <dl class="flex flex-wrap items-center gap-2">
+    {stats.map(({ value, label }) => (
+      <div class="inline-flex items-center gap-2 rounded-lg bg-ink/5 px-3 py-2">
+        <dt class="order-2 text-xs text-ink/70">{label}</dt>
+        <dd class="order-1 text-base md:text-lg font-medium tabular-nums">{value}</dd>
+      </div>
+    ))}
+  </dl>
 </header>

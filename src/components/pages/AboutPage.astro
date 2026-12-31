@@ -4,76 +4,21 @@ import teaching from "../../assets/media/about/teaching.avif";
 import tfg from "../../assets/media/about/tfg.avif";
 import tv3 from "../../assets/media/about/tv3.avif";
 import me from "../../assets/media/me.webp";
-import { getLocale, localizePath, useTranslations } from "../../i18n/utils";
+import { getLocale, useTranslations } from "../../i18n/utils";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { metadata } from "../../lib/constants";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
-const profilePageSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  name: `About ${metadata.longName}`,
-  url: `${metadata.links.website}${localizePath("/about", locale)}`,
-  description: t("about.meta.schema"),
-  mainEntity: {
-    "@type": "Person",
-    "@id": `${metadata.links.website}/#person`,
-    name: metadata.longName,
-    alternateName: ["Pol Gubau", "PolGubau"],
-    jobTitle: metadata.slogan,
-    description:
-      "Senior Frontend Engineer and designer from Barcelona. Co-founder of Doscientos, creator of the Pol-UI open-source component library.",
-    url: metadata.links.website,
-    image: `${metadata.links.website}/thumbnail.webp`,
-    email: "hola@polgubau.com",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Mataró",
-      addressRegion: "Barcelona",
-      addressCountry: "ES",
-    },
-    worksFor: {
-      "@type": "Organization",
-      name: "Mesalvo",
-      url: "https://mesalvo.com",
-    },
-    alumniOf: {
-      "@type": "EducationalOrganization",
-      name: "Universitat Autònoma de Barcelona",
-      url: "https://uab.cat",
-    },
-    sameAs: [
-      metadata.links.github,
-      metadata.links.linkedin,
-      metadata.links.twitter,
-      metadata.links.npm,
-    ],
-    knowsAbout: [
-      "Frontend Development",
-      "React",
-      "TypeScript",
-      "UX Design",
-      "Design Systems",
-      "Web Performance",
-      "Accessibility",
-      "Expo",
-      "React Native",
-    ],
-  },
-};
+
 ---
 
 <MainLayout
   title={t("about.meta.title")}
   description={t("about.meta.description")}
+  profilePage
 >
-  <script
-    is:inline
-    type="application/ld+json"
-    set:html={JSON.stringify(profilePageSchema)}
-  />
   <article class="flex flex-col gap-14 py-8 max-w-2xl">
     <!-- Hero -->
     <header class="flex flex-col gap-6" data-reveal="bottom" data-speed="fast">
@@ -91,7 +36,7 @@ const profilePageSchema = {
           <h1 class="text-2xl font-semibold tracking-tight">
             Pol Gubau Amores
           </h1>
-          <p class="text-ink/50">{t("about.role")}</p>
+          <p class="text-ink/70">{t("about.role")}</p>
         </div>
       </div>
       <p
@@ -122,13 +67,13 @@ const profilePageSchema = {
             value: `${new Date().getFullYear() - 2019}+`,
             label: t("about.stats.years"),
           },
-          { value: metadata.npmDownloads, label: t("about.stats.npm") },
+          { value: new Intl.NumberFormat(locale).format(Number(metadata.npmDownloads)), label: t("about.stats.npm") },
           { value: "150+", label: t("about.stats.components") },
-          { value: "50+", label: t("about.stats.projects") },
+          { value: new Intl.NumberFormat(locale).format(Number(metadata.githubRepositories)), label: t("about.stats.projects") },
         ].map(({ value, label }) => (
           <div class="flex flex-col gap-1 px-6 py-5 bg-background">
             <span class="text-2xl font-medium">{value}</span>
-            <span class="text-sm text-ink/50">{label}</span>
+            <span class="text-sm text-ink/70">{label}</span>
           </div>
         ))
       }
@@ -149,7 +94,7 @@ const profilePageSchema = {
             height={300}
             class="w-full aspect-[4/3] object-cover rounded-xl border border-ink/10"
           />
-          <figcaption class="text-sm text-ink/50">
+          <figcaption class="text-sm text-ink/70">
             {t("about.beyond.caption1")}
           </figcaption>
         </figure>
@@ -162,7 +107,7 @@ const profilePageSchema = {
             height={300}
             class="w-full aspect-[4/3] object-cover rounded-xl border border-ink/10"
           />
-          <figcaption class="text-sm text-ink/50">
+          <figcaption class="text-sm text-ink/70">
             {t("about.beyond.caption2")}
           </figcaption>
         </figure>
@@ -175,7 +120,7 @@ const profilePageSchema = {
             height={300}
             class="w-full aspect-[4/3] object-cover rounded-xl border border-ink/10"
           />
-          <figcaption class="text-sm text-ink/50">
+          <figcaption class="text-sm text-ink/70">
             {t("about.beyond.caption3")}
           </figcaption>
         </figure>

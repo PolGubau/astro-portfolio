@@ -81,7 +81,7 @@ const options = locales.map((l) => ({
           </svg>
         </button>
         <script
-          type="application/json"
+          is:inline type="application/json"
           id="locale-banner-data"
           set:html={JSON.stringify(options)}
         />
@@ -139,7 +139,9 @@ const options = locales.map((l) => ({
     }[] = JSON.parse(raw ?? "[]");
     const supported = options.map((o) => o.locale);
 
-    if (!localStorage.getItem(KEY)) {
+    let dismissed = false;
+    try { dismissed = !!localStorage.getItem(KEY); } catch {}
+    if (!dismissed) {
       const prefs = navigator.languages?.length
         ? navigator.languages
         : [navigator.language];

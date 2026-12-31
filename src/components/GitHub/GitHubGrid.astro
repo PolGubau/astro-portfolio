@@ -10,6 +10,7 @@ const contributions = githubContributions;
 const hasData = contributions && contributions.weeks.length > 0;
 const total = hasData ? contributions.totalContributions : 0;
 const weeks = hasData ? contributions.weeks : [];
+const lastDate = weeks.flatMap((week) => week.contributionDays).at(-1)?.date;
 const formattedTotal = new Intl.NumberFormat(locale).format(total);
 const dateFormatter = new Intl.DateTimeFormat(locale, {
   dateStyle: "medium",
@@ -53,7 +54,7 @@ const getContributionColor = (count: number) => {
       rel="noopener noreferrer"
       data-reveal="bottom"
       data-speed="fast"
-      class="inline-flex items-center gap-1 text-sm text-ink/50 hover:text-ink transition-colors sm:shrink-0"
+      class="inline-flex items-center gap-1 text-sm text-ink/70 hover:text-ink transition-colors sm:shrink-0"
     >
       {
         hasData
@@ -66,25 +67,19 @@ const getContributionColor = (count: number) => {
   <div class="overflow-x-auto scrollbar-hide" data-reveal="bottom">
     {
       !hasData ? (
-        <p class="text-ink/40 text-sm py-4">{t("home.github.unavailable")}</p>
+        <p class="text-ink/70 text-sm py-4">{t("home.github.unavailable")}</p>
       ) : (
-        <div class="flex gap-[2px] w-full min-w-md pb-1">
-          {weeks.map((week) => (
-            <div class="flex flex-1 flex-col gap-[3px]">
-              {week.contributionDays.map((day) => (
-                <div
-                  class={`aspect-square w-full rounded-[2px] ${getContributionColor(day.contributionCount)} transition-colors cursor-default`}
-                  title={getDayTitle(day.contributionCount, day.date)}
-                />
-              ))}
-            </div>
-          ))}
+        <div class="grid grid-flow-col grid-rows-7 auto-cols-fr gap-[2px] w-full min-w-md pb-1" role="img" aria-label={t("home.github.contributions").replace("{count}", formattedTotal)}>
+          {weeks.flatMap((week, column) => week.contributionDays.map((day) => (
+              <span class={`day ${getContributionColor(day.contributionCount)}`} style={`grid-column:${column + 1};grid-row:${(new Date(day.date + "T00:00:00Z").getUTCDay()) + 1}`} title={getDayTitle(day.contributionCount, day.date)} />
+          )))}
         </div>
       )
     }
   </div>
 
-  <div class="flex items-center justify-end gap-2 text-[10px] text-ink/40">
+  <div class="flex items-center justify-end gap-2 text-xs text-ink/65">
+    {lastDate && <time class="mr-auto" datetime={lastDate}>{t("home.github.asOf")} {dateFormatter.format(new Date(lastDate + "T00:00:00Z"))}</time>}
     <span>{t("home.github.less")}</span>
     <div class="flex gap-1">
       <div class="w-2.5 h-2.5 rounded-[1px] bg-neutral-200 dark:bg-neutral-800">
@@ -103,6 +98,7 @@ const getContributionColor = (count: number) => {
 </section>
 
 <style>
+  .day { aspect-ratio: 1; width: 100%; border-radius: 2px; }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }

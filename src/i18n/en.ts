@@ -24,19 +24,26 @@ export const en = {
   "a11y.toggleTheme": "Toggle dark mode",
   "a11y.switchLang": "Switch language",
 
+  "home.github.asOf": "Through",
+  "home.hero.work": "Explore my work",
+  "home.writing.title": "Latest writing",
+  "a11y.skip": "Skip to content",
+  "a11y.language": "Language selector",
+  "a11y.back": "Back",
+  "a11y.backProjects": "Back to projects",
+  "a11y.sharePage": "Share this page",
+  "a11y.top": "Top",
   // SEO
-  "seo.home.title": "Senior Frontend Engineer in Barcelona | Pol Gubau",
-  "seo.home.description":
-    "Senior frontend engineer building React, TypeScript and React Native products, design systems and accessible web experiences. Based in Barcelona, Spain.",
+  "seo.home.title": "Pol Gubau Amores | CTO & Software Engineer in Barcelona",
+  "seo.home.description": "Co-founder and CTO of Doscientos in Barcelona. I build custom software, AI integrations, accessible web and mobile products, and open-source tools.",
 
   // Home hero
-  "home.hero.title": "I'm Pol, I build digital products",
-  "home.hero.intro":
-    'Founder and CTO at <a href="https://doscientos.es" target="_blank" rel="noopener noreferrer" class="text-ink hover:underline underline-offset-4">Doscientos</a>.<br />Based in Mataró, Barcelona.',
-  "home.stats.npm": "NPM downloads",
-  "home.stats.vercel": "Visits/yr",
+  "home.hero.title": "I build software, products and businesses.",
+  "home.hero.intro": "Co-founder & CTO at <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Software engineer focused on custom business software, product engineering and AI integrations. Based in Mataró, Barcelona.",
+  "home.stats.npm": "Package downloads on npm",
+  "home.stats.vercel": "Vercel requests/year",
   "home.stats.years": "Years of experience",
-  "home.stats.projects": "Projects delivered",
+  "home.stats.projects": "Public repositories",
 
   // Home sections
   "home.work.title": "Selected projects",
@@ -45,7 +52,7 @@ export const en = {
   "home.side.downloads": "downloads",
   "home.side.views": "views",
   "home.github.title": "GitHub Activity",
-  "home.github.contributions": "{count} contributions this year",
+  "home.github.contributions": "{count} contributions in the last year",
   "home.github.profile": "View profile",
   "home.github.unavailable": "GitHub activity is unavailable for this build.",
   "home.github.day.one": "{count} contribution on {date}",
@@ -67,13 +74,11 @@ export const en = {
   "home.doscientos.stat4": "Client rating",
   "home.doscientos.cta": "Visit Doscientos",
   "home.perf.title": "I don't ship slow websites",
-  "home.perf.subtitle":
-    "100/100 on Lighthouse isn't a flex, it's the baseline.",
+  "home.perf.subtitle": "Selected Lighthouse results from my projects. Fast, accessible interfaces are the goal.",
 
   // About page
-  "about.role": "Senior Frontend Engineer · Mataró, Barcelona",
-  "about.hero":
-    'I work across frontend engineering and product design to build clear, accessible digital products. I\'m a Senior Frontend Engineer at <a href="https://mesalvo.com" class="text-ink hover:underline underline-offset-4" target="_blank" rel="noopener noreferrer">Mesalvo</a> and co-founder and CTO of <a href="https://doscientos.es" class="text-ink hover:underline underline-offset-4" target="_blank" rel="noopener noreferrer">Doscientos</a>.',
+  "about.role": "Co-founder & CTO · Mataró, Barcelona",
+  "about.hero": "I combine software engineering, product design and business operations. As co-founder and CTO of <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>, I lead the technical direction of custom software, integrations and AI-assisted workflows for businesses.",
   "about.story.title": "The story so far",
   "about.story.p1":
     "I started out in graphic design, creating brand identities for startups and photographing cars for dealerships. Building websites for my own projects sparked my interest in development, so I taught myself to code.",
@@ -84,31 +89,24 @@ export const en = {
   "about.stats.years": "Years building",
   "about.stats.npm": "npm downloads",
   "about.stats.components": "React components",
-  "about.stats.projects": "Projects shipped",
+  "about.stats.projects": "Public repositories",
   "about.beyond.title": "Beyond the screen",
   "about.beyond.caption1": "Interviewed on TV3 about tech & design",
   "about.beyond.caption2": "Teaching Astro & Tailwind to 35+ students",
   "about.beyond.caption3": "Presenting Pol-UI, awarded 10/10 with special distinction",
   "about.currently.title": "Currently",
-  "about.currently.item1":
-    'Senior Frontend Engineer at <strong class="text-ink font-medium">Mesalvo</strong>, building healthcare products used across Europe',
-  "about.currently.item2":
-    'Co-founder and CTO at <strong class="text-ink font-medium">Doscientos</strong>, leading engineering for the studio\'s product platform',
-  "about.currently.item3":
-    'Building <a href="/projects/les-santes" class="text-ink underline underline-offset-4 hover:opacity-70">Les Santes</a>, an unofficial guide to Mataró\'s annual festival',
+  "about.currently.item1": "Leading architecture and software delivery, with a focus on reliable, maintainable products",
+  "about.currently.item2": "Co-founder and CTO at <strong class=\"text-ink font-medium\">Doscientos</strong>, building custom operational software and reusable platforms",
+  "about.currently.item3": "Building open-source tools and products such as <a href=\"/projects/les-santes\" class=\"text-ink underline underline-offset-4\">Les Santes</a>",
   "about.currently.item4": "Based in Mataró, Barcelona",
   "about.contact.title": "Get in touch",
-  "about.contact.body":
-    "Open to conversations about senior frontend opportunities and product engineering.",
+  "about.contact.body": "Open to conversations about software engineering, product development, partnerships and open source.",
   "about.contact.email": "Email me",
 
   // About page - SEO meta
-  "about.meta.title":
-    "About Pol Gubau | Senior Frontend Engineer",
-  "about.meta.description":
-    "Meet Pol Gubau, a Senior Frontend Engineer in Mataró, Barcelona. He builds healthcare products at Mesalvo and leads product engineering at Doscientos, bringing together frontend engineering and a background in design.",
-  "about.meta.schema":
-    "Senior Frontend Engineer in Mataró, Barcelona, building healthcare products at Mesalvo and leading product engineering at Doscientos.",
+  "about.meta.title": "About Pol Gubau Amores | Co-founder & CTO",
+  "about.meta.description": "Meet Pol Gubau Amores, CTO and co-founder of Doscientos. Software engineering, product design, open source and custom business software in Barcelona.",
+  "about.meta.schema": "CTO and software engineer in Mataró, Barcelona. Co-founder of Doscientos and creator of Pol-UI.",
 
   // UI experiments page
   "ui.heading": "Experiments",
@@ -124,8 +122,7 @@ export const en = {
   "blog.notice": "",
   "blog.meta.title":
     "Blog - React, TypeScript & Frontend Articles by Pol Gubau",
-  "blog.meta.description":
-    "Technical articles on React, TypeScript, frontend architecture, performance, and design systems by Pol Gubau Amores, Senior Frontend Engineer based in Barcelona.",
+  "blog.meta.description": "Technical articles on software engineering, React, TypeScript, web performance and design systems by Pol Gubau Amores.",
   "blog.filter.all": "All",
   "blog.filter.empty": "No articles with this tag yet.",
 
@@ -134,10 +131,8 @@ export const en = {
   "projects.subtitle":
     "A selection of work across web, mobile, open source and freelance.",
   "projects.similar": "Similar Projects",
-  "projects.meta.title":
-    "Frontend Projects by Pol Gubau | React & TypeScript",
-  "projects.meta.description":
-    "Selected frontend engineering projects by Pol Gubau, Senior Frontend Engineer in Barcelona: React, TypeScript, React Native, design systems and accessible product interfaces.",
+  "projects.meta.title": "Software & Product Engineering Projects | Pol Gubau",
+  "projects.meta.description": "Selected software engineering projects by Pol Gubau: custom business platforms, web and mobile apps, design systems and open-source tools.",
   "projects.status.inProgress": "In Progress",
   "projects.links.visit": "Visit Project",
   "projects.links.source": "Source code",

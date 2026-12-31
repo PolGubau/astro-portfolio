@@ -56,6 +56,7 @@ function isCalendar(value) {
 export async function getGitHubContributions(user, token, fetchImpl = fetch) {
   const response = await fetchImpl(GITHUB_GRAPHQL_API, {
     method: 'POST',
+    signal: AbortSignal.timeout(20_000),
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',

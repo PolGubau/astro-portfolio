@@ -1,0 +1,59 @@
+---
+title: "Designing MCP Tools for Business Software"
+publishedAt: "2026-12-31"
+summary: "A practical architecture for connecting AI assistants to a business backoffice through narrow, authenticated MCP tools without exposing the entire database."
+tags:
+  - AI
+  - Architecture
+  - TypeScript
+---
+
+The most valuable AI integration for a backoffice is not a chatbot that knows everything. It's an assistant that can retrieve the right operational context and help a person make a decision or complete a task.
+
+At [Doscientos](/projects/doscientos), the product platform includes a backoffice, shared packages and task-scoped MCP integrations. Here is a practical way to think about building that kind of integration.
+
+## Start with the operation, not the database
+
+Consider a small team that needs its daily priorities: open tasks, clients awaiting a response, deadlines, and jobs that can be invoiced. An assistant should not have to inspect arbitrary database tables to answer that question.
+
+Instead, expose a focused read tool such as `get_daily_priorities` (an illustrative tool name), with a date range and optional filters. The server can apply access policies and return a small, structured result with the source record IDs and links.
+
+```ts
+type DailyPriority = {
+  sourceId: string;
+  type: "task" | "client_follow_up" | "billing";
+  title: string;
+  dueDate: string | null;
+  reason: string;
+  url: string;
+};
+```
+
+A compact, explicit contract makes it easier to explain why an item is relevant, and to navigate directly to the record rather than trusting a generated summary alone.
+
+## Keep authorization on the server
+
+Authenticate each request, resolve the caller to an application user, and enforce the same organization and role restrictions that apply in the backoffice UI. The model's instructions are not an authorization boundary.
+
+For writes, prefer tools with a narrow purpose, typed validation, and an audit trail. A permission to read an invoice does not imply a permission to issue or delete it. Separate those actions.
+
+## Design reads and writes differently
+
+- Read tools should be cheap, bounded, and safe to retry.
+- Write tools should have explicit inputs, server-side authorization and validation.
+- For sensitive or irreversible operations, show the proposed change and require confirmation where appropriate.
+- Use an idempotency key for operations that might be retried after a network failure.
+
+## Keep the context small and traceable
+
+Returning every customer, invoice and task to an assistant is rarely useful. Filter, paginate and aggregate on the server. Include stable record identifiers, timestamps and actionable URLs. Distinguish documented facts from suggested next steps.
+
+A tool result should remain useful even if the assistant is replaced tomorrow. That is the reason to keep domain logic in shared application services instead of embedding it in prompts.
+
+## Test the failure paths
+
+Try cross-tenant access, missing permissions, expired credentials, invalid inputs, timeouts and duplicate writes. Check that errors are actionable without leaking private data. For a tool that proposes actions, also test the difference between stale and current information.
+
+The goal is not to make the assistant the backoffice. The goal is to make the backoffice easier to use, without weakening its controls.
+
+For more context on the product platform, see the [Doscientos case study](/projects/doscientos).

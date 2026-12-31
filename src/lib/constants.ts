@@ -10,16 +10,17 @@ export const paths = {
   blogs: path.join(process.cwd(), "src", "content", "blog"),
 };
 export const metadata = {
-  title: "Pol Gubau Amores - Frontend Developer & Designer",
+  title: "Pol Gubau Amores | CTO & Software Engineer",
   description:
-    "Senior Frontend Engineer based in Barcelona. Founder of Doscientos. I build fast, accessible web and mobile products - React, TypeScript, Expo.",
+    "Co-founder and CTO of Doscientos. Software engineer based in Mataró, Barcelona, building custom software, accessible digital products and AI integrations.",
   name: "Pol Gubau",
   longName: "Pol Gubau Amores",
-  slogan: "Senior Frontend Engineer & Designer",
-  picture: "/assets/blog/authors/pol.jpg",
+  slogan: "Co-founder & CTO at Doscientos · Software Engineer",
+  picture: "/profile-photo.webp",
 
   links: {
     website: "https://polgubau.com",
+    company: "https://doscientos.es",
     twitter: "https://x.com/PolGubau",
     github: "https://github.com/polgubau",
     linkedin: "https://www.linkedin.com/in/polgubauamores/",

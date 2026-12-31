@@ -43,10 +43,36 @@
   --ink: var(--color-secondary-950);
 }
 
-/* Reveal animations are progressive enhancement: never hide SSR content when JavaScript is unavailable. */
-html:not(.reveal-ready) [data-reveal] {
-  opacity: 1 !important;
-  transform: none !important;
+/* Keep server-rendered content visible. Browsers supporting scroll-driven
+   animations enhance it without JavaScript or a hidden initial state. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: gentle-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes gentle-reveal {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .project-cascade, .show-animation, .show-first-phone,
+  .show-second-phone, .show-third-phone, .width-animation,
+  .width-animation-both {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Lightweight, dependency-free digit reel for the live npm counters. */

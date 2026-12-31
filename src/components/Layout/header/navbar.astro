@@ -24,13 +24,14 @@ const navItems = [
   { path: "/about", name: t("nav.about") },
   { path: "/projects", name: t("nav.portfolio") },
   { path: "/blog", name: t("nav.writing") },
+  { path: "/ui", name: t("nav.experiments") },
 ];
 ---
 
 <header
   class="sticky top-4 z-50 mb-12 flex items-center justify-between max-md:hidden"
 >
-  <LogoPill />
+  <a href={localizePath("/", locale)} aria-label={t("nav.home")}><LogoPill /></a>
 
   <nav
     class="flex items-center rounded-full bg-background/10 backdrop-blur-sm p-1"
@@ -49,7 +50,7 @@ const navItems = [
                 "bg-ink text-background font-medium shadow-sm": isActive,
               },
               {
-                "text-ink/50 hover:text-ink hover:bg-ink/5": !isActive,
+                "text-ink/70 hover:text-ink hover:bg-ink/5": !isActive,
               },
             ]}
           >

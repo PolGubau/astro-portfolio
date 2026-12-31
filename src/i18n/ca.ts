@@ -26,19 +26,26 @@ export const ca: Record<UiKey, string> = {
   "a11y.toggleTheme": "Canviar mode fosc",
   "a11y.switchLang": "Canviar idioma",
 
+  "home.github.asOf": "Fins al",
+  "home.hero.work": "Veure la meva feina",
+  "home.writing.title": "Últims articles",
+  "a11y.skip": "Ves al contingut",
+  "a11y.language": "Selector d’idioma",
+  "a11y.back": "Tornar",
+  "a11y.backProjects": "Tornar als projectes",
+  "a11y.sharePage": "Comparteix aquesta pàgina",
+  "a11y.top": "Amunt",
   // SEO
-  "seo.home.title": "Desenvolupador frontend sènior a Barcelona | Pol Gubau",
-  "seo.home.description":
-    "Desenvolupador frontend sènior especialitzat en React, TypeScript i React Native. Creo productes web i mòbils accessibles i sistemes de disseny des de Barcelona.",
+  "seo.home.title": "Pol Gubau Amores | CTO i enginyer de programari a Barcelona",
+  "seo.home.description": "Cofundador i CTO de Doscientos a Barcelona. Desenvolupo programari a mida, integracions d’IA, productes web i mòbils i eines de codi obert.",
 
   // Home hero
-  "home.hero.title": "Sóc en Pol, faig productes digitals",
-  "home.hero.intro":
-    'Fundador i director tècnic de <a href="https://doscientos.es" target="_blank" rel="noopener noreferrer" class="text-ink hover:underline underline-offset-4">Doscientos</a>.<br />Des de Mataró, Barcelona.',
-  "home.stats.npm": "Descàrregues NPM",
-  "home.stats.vercel": "Visites/any",
+  "home.hero.title": "Construeixo programari, productes i negocis.",
+  "home.hero.intro": "Cofundador i CTO de <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Enginyer de programari especialitzat en producte, programari a mida i integracions d’IA. Des de Mataró, Barcelona.",
+  "home.stats.npm": "Descàrregues de paquets npm",
+  "home.stats.vercel": "Peticions Vercel/any",
   "home.stats.years": "Anys d'experiència",
-  "home.stats.projects": "Projectes entregats",
+  "home.stats.projects": "Repositoris públics",
 
   // Home sections
   "home.work.title": "Projectes seleccionats",
@@ -47,7 +54,7 @@ export const ca: Record<UiKey, string> = {
   "home.side.downloads": "descàrregues",
   "home.side.views": "visites",
   "home.github.title": "Activitat a GitHub",
-  "home.github.contributions": "{count} contribucions aquest any",
+  "home.github.contributions": "{count} contribucions durant l’últim any",
   "home.github.profile": "Veure el perfil",
   "home.github.unavailable": "L'activitat de GitHub no està disponible en aquesta versió.",
   "home.github.day.one": "{count} contribució el {date}",
@@ -70,13 +77,11 @@ export const ca: Record<UiKey, string> = {
   "home.doscientos.stat4": "Valoració clients",
   "home.doscientos.cta": "Visita Doscientos",
   "home.perf.title": "No publico webs lentes",
-  "home.perf.subtitle":
-    "100/100 a Lighthouse no és una fanfarronada, és el mínim.",
+  "home.perf.subtitle": "Resultats de Lighthouse d’alguns dels meus projectes. L’objectiu: interfícies ràpides i accessibles.",
 
   // About page
-  "about.role": "Senior Frontend Engineer · Mataró, Barcelona",
-  "about.hero":
-    'Combino l\'enginyeria frontend i el disseny de producte per crear productes digitals clars i accessibles. Soc Senior Frontend Engineer a <a href="https://mesalvo.com" class="text-ink hover:underline underline-offset-4" target="_blank" rel="noopener noreferrer">Mesalvo</a> i cofundador i CTO de <a href="https://doscientos.es" class="text-ink hover:underline underline-offset-4" target="_blank" rel="noopener noreferrer">Doscientos</a>.',
+  "about.role": "Cofundador i CTO · Mataró, Barcelona",
+  "about.hero": "Combino enginyeria de programari, disseny de producte i operacions empresarials. Com a cofundador i CTO de <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>, lidero la direcció tècnica de programari a mida, integracions i fluxos de treball amb IA per a empreses.",
   "about.story.title": "La història fins ara",
   "about.story.p1":
     "Vaig començar en el disseny gràfic, creant identitats visuals per a startups i fotografiant cotxes per a concessionaris. Fer webs per a projectes propis em va acostar al desenvolupament i em va portar a aprendre a programar.",
@@ -87,31 +92,24 @@ export const ca: Record<UiKey, string> = {
   "about.stats.years": "Anys creant",
   "about.stats.npm": "descàrregues npm",
   "about.stats.components": "components React",
-  "about.stats.projects": "Projectes publicats",
+  "about.stats.projects": "Repositoris públics",
   "about.beyond.title": "Més enllà de la pantalla",
   "about.beyond.caption1": "Entrevistat a TV3 sobre tecnologia i disseny",
   "about.beyond.caption2": "Ensenyant Astro i Tailwind a més de 35 alumnes",
   "about.beyond.caption3": "Presentant Pol-UI, TFG amb 10/10 i menció especial",
   "about.currently.title": "Ara mateix",
-  "about.currently.item1":
-    'Senior Frontend Engineer a <strong class="text-ink font-medium">Mesalvo</strong>, on desenvolupo productes de salut que s\'utilitzen arreu d\'Europa',
-  "about.currently.item2":
-    'Cofundador i CTO de <strong class="text-ink font-medium">Doscientos</strong>; lidero l\'enginyeria de la plataforma de producte de l\'estudi',
-  "about.currently.item3":
-    'Desenvolupant <a href="/ca/projects/les-santes" class="text-ink underline underline-offset-4 hover:opacity-70">Les Santes</a>, una guia no oficial de la festa major de Mataró',
+  "about.currently.item1": "Liderant l’arquitectura i el lliurament de programari, amb el focus en productes fiables i fàcils de mantenir",
+  "about.currently.item2": "Cofundador i CTO de <strong class=\"text-ink font-medium\">Doscientos</strong>, creant programari operatiu a mida i plataformes reutilitzables",
+  "about.currently.item3": "Creant eines de codi obert i productes com <a href=\"/ca/projects/les-santes\" class=\"text-ink underline underline-offset-4\">Les Santes</a>",
   "about.currently.item4": "A Mataró, Barcelona",
   "about.contact.title": "Parlem",
-  "about.contact.body":
-    "Obert a parlar d'oportunitats com a Senior Frontend Engineer i d'enginyeria de producte.",
+  "about.contact.body": "Obert a parlar d’enginyeria de programari, desenvolupament de producte, col·laboracions i codi obert.",
   "about.contact.email": "Escriu-me",
 
   // About page - SEO meta
-  "about.meta.title":
-    "Sobre Pol Gubau | Senior Frontend Engineer",
-  "about.meta.description":
-    "Coneix Pol Gubau, Senior Frontend Engineer a Mataró, Barcelona. Desenvolupa productes de salut a Mesalvo i lidera l'enginyeria de producte a Doscientos, amb una trajectòria que combina frontend i disseny.",
-  "about.meta.schema":
-    "Senior Frontend Engineer a Mataró, Barcelona. Desenvolupa productes de salut a Mesalvo i lidera l'enginyeria de producte a Doscientos.",
+  "about.meta.title": "Sobre en Pol Gubau Amores | Cofundador i CTO",
+  "about.meta.description": "Coneix en Pol Gubau Amores, CTO i cofundador de Doscientos. Enginyeria, disseny de producte, codi obert i programari a mida a Barcelona.",
+  "about.meta.schema": "CTO i enginyer de programari a Mataró, Barcelona. Cofundador de Doscientos i creador de Pol-UI.",
 
   // UI experiments page
   "ui.heading": "Experiments",
@@ -128,8 +126,7 @@ export const ca: Record<UiKey, string> = {
   "blog.notice": "Els articles estan escrits en anglès.",
   "blog.meta.title":
     "Blog - Articles de React, TypeScript i frontend per Pol Gubau",
-  "blog.meta.description":
-    "Articles tècnics sobre React, TypeScript, arquitectura frontend, rendiment i design systems per Pol Gubau Amores, Senior Frontend Engineer a Barcelona.",
+  "blog.meta.description": "Articles tècnics d’enginyeria de programari, React, TypeScript, rendiment web i sistemes de disseny per Pol Gubau Amores.",
   "blog.filter.all": "Tots",
   "blog.filter.empty": "Encara no hi ha articles amb aquesta etiqueta.",
 
@@ -138,10 +135,8 @@ export const ca: Record<UiKey, string> = {
   "projects.subtitle":
     "Una selecció de feina en web, mòbil, open source i freelance.",
   "projects.similar": "Projectes similars",
-  "projects.meta.title":
-    "Projectes frontend de Pol Gubau | React i TypeScript",
-  "projects.meta.description":
-    "Selecció de projectes d'enginyeria frontend de Pol Gubau, desenvolupador sènior a Barcelona: productes React i TypeScript, apps mòbils, sistemes de disseny i interfícies accessibles.",
+  "projects.meta.title": "Projectes de programari i producte | Pol Gubau",
+  "projects.meta.description": "Projectes d’enginyeria de Pol Gubau: programari empresarial a mida, aplicacions web i mòbils, sistemes de disseny i eines de codi obert.",
   "projects.status.inProgress": "En progrés",
   "projects.links.visit": "Visitar projecte",
   "projects.links.source": "Codi font",

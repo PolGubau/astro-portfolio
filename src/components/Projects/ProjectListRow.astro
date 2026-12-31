@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
-import { getLocale, localizePath } from "../../i18n/utils";
+import { getLocale, localizePath, useTranslations } from "../../i18n/utils";
 import {
   formatTechnologyName,
   type ProjectMetadata,
@@ -14,6 +14,7 @@ interface Props {
 
 const { projects } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 ---
 
 <ul class="flex flex-col" data-stagger="60">
@@ -50,10 +51,11 @@ const locale = getLocale(Astro.currentLocale);
             >
               <Image
                 src={cover}
-                alt={title}
-                width={72}
-                height={60}
-                loading={index < 4 ? "eager" : "lazy"}
+                alt=""
+                width={120}
+                widths={[60, 120]}
+                sizes="53px"
+                loading={index < 2 ? "eager" : "lazy"}
                 class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[88%] rounded-md object-cover object-top transition-transform duration-300 group-hover:-translate-y-1"
               />
             </div>
@@ -67,16 +69,16 @@ const locale = getLocale(Astro.currentLocale);
                 {isActive && (
                   <span class="hidden shrink-0 items-center gap-1 sm:inline-flex">
                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    <span class="text-[10px] text-emerald-600">Active</span>
+                    <span class="text-[10px] text-emerald-800 dark:text-emerald-300">{t("projects.status.inProgress")}</span>
                   </span>
                 )}
                 {client && !isActive && (
-                  <span class="hidden shrink-0 rounded border border-ink/10 px-1.5 py-px text-[10px] text-ink/30 sm:inline">
+                  <span class="hidden shrink-0 rounded border border-ink/10 px-1.5 py-px text-[10px] text-ink/65 sm:inline">
                     {client}
                   </span>
                 )}
               </div>
-              <p class="line-clamp-2 text-sm leading-relaxed text-ink/55">
+              <p class="line-clamp-2 text-sm leading-relaxed text-ink/70">
                 {summary}
               </p>
             </div>
@@ -87,15 +89,15 @@ const locale = getLocale(Astro.currentLocale);
                 <div class="flex items-center gap-1.5">
                   {tags.map((tag, i) => (
                     <>
-                      {i > 0 && <span class="text-ink/20">·</span>}
-                      <span class="text-[11px] text-ink/30">
+                      {i > 0 && <span class="text-ink/60">·</span>}
+                      <span class="text-[11px] text-ink/65">
                         {formatTechnologyName(tag)}
                       </span>
                     </>
                   ))}
                 </div>
               )}
-              <span class="w-9 text-right text-[11px] tabular-nums text-ink/20">
+              <span class="w-9 text-right text-[11px] tabular-nums text-ink/60">
                 {year}
               </span>
               <Icon

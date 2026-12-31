@@ -37,7 +37,7 @@ Visit my portfolio at **[https://www.polgubau.com](https://www.polgubau.com/)** 
 
 ## **Installation**
 
-1. Clone the repository: **`git clone https://github.com/PolGubau/portfolio.git`**
+1. Clone the repository: **`git clone https://github.com/PolGubau/astro-portfolio.git`**
 2. Install dependencies: **`pnpm i`**
 3. Run the development server: **`pnpm dev`**
 4. Open [http://localhost:4321](http://localhost:4321) with your browser to see the result.
@@ -45,7 +45,9 @@ Visit my portfolio at **[https://www.polgubau.com](https://www.polgubau.com/)** 
 ## **Scripts**
 
 - `pnpm dev` - start the local dev server
-- `pnpm build` - update GitHub and npm static reports, type-check, build for production and run the SEO validation script against the output
+- `pnpm build` - type-check, build for production and validate SEO and performance budgets against the output
+- `pnpm stats:refresh` - refresh the committed statistics snapshots separately (the weekly workflow does this automatically).
+- `pnpm validate:performance` - check gzip budgets for initial HTML/CSS/JS.
 - `pnpm npm:downloads` - update the static npm download report manually
 - `pnpm github:repos` - update the static public GitHub repository count manually
 - `pnpm github:contributions` - update the static GitHub contribution report manually (requires `GITHUB_TOKEN`)

@@ -7,6 +7,8 @@ const blog = defineCollection({
     draft: z.boolean().optional().default(false),
     available: z.boolean().optional(),
     title: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     summary: z.string(),
     publishedAt: z.string().transform((str) => new Date(str)),
     /** Set only when the post body is meaningfully revised after publishing. */
@@ -29,6 +31,7 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       seoTitle: z.string().optional(),
+      seoDescription: z.string().optional(),
       summary: z.string(),
       available: z.boolean(),
       client: z.string().optional(),

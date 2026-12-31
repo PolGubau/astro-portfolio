@@ -88,7 +88,7 @@ const itemListSchema = {
         )
       }
 
-      <p id="blog-empty" hidden class="text-sm text-ink/50">
+      <p id="blog-empty" hidden class="text-sm text-ink/70">
         {t("blog.filter.empty")}
       </p>
 
@@ -104,17 +104,17 @@ const itemListSchema = {
                 class="-mx-2 flex flex-col gap-1 rounded-xl px-2 py-4 transition-colors hover:bg-ink/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20"
               >
                 <div class="flex items-baseline justify-between gap-4">
-                  <h2 class="font-medium text-ink transition-transform duration-200 group-hover:translate-x-0.5 line-clamp-1">
+                  <h2 lang="en" class="font-medium text-ink transition-transform duration-200 group-hover:translate-x-0.5 line-clamp-1">
                     {post.data.title}
                   </h2>
                   <time
                     datetime={post.data.publishedAt.toISOString()}
-                    class="shrink-0 text-xs text-ink/35 tabular-nums"
+                    class="shrink-0 text-xs text-ink/65 tabular-nums"
                   >
-                    {formatDate(post.data.publishedAt)}
+                    {formatDate(post.data.publishedAt, "short", localeTags[locale])}
                   </time>
                 </div>
-                <p class="text-sm text-ink/50 line-clamp-2 text-pretty max-w-xl">
+                <p lang="en" class="text-sm text-ink/70 line-clamp-2 text-pretty max-w-xl">
                   {post.data.summary}
                 </p>
               </a>

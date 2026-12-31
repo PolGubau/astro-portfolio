@@ -1,7 +1,7 @@
 {
-  "name": "Pol Gubau Amores - Portfolio",
+  "name": "Pol Gubau Amores",
   "short_name": "Pol Gubau",
-  "description": "Frontend Developer & UX Designer from Barcelona specializing in React, TypeScript, and Design Systems",
+  "description": "Software engineer and CTO at Doscientos in Barcelona. Custom software, AI integrations and open-source tools.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -9,18 +9,23 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/favicon.ico",
-      "sizes": "any",
-      "type": "image/x-icon"
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/thumbnail.webp",
-      "sizes": "1200x630",
-      "type": "image/webp",
-      "purpose": "any maskable"
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
-  "categories": ["portfolio", "design", "development"],
+  "categories": [
+    "portfolio",
+    "design",
+    "development"
+  ],
   "lang": "en-US",
   "dir": "ltr",
   "scope": "/",

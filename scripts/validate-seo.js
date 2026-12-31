@@ -175,6 +175,34 @@ for (const [description, paths] of descMap) {
   }
 }
 
+// A single, crawlable portrait and site name across the localized public profiles.
+const portrait = `${site}/pol-gubau-amores.webp`;
+const profileRoutes = ["/", "/es", "/ca", "/about", "/es/about", "/ca/about"];
+if (!fs.existsSync(path.join(distDir, "pol-gubau-amores.webp"))) errors.push("Missing public portrait");
+for (const route of profileRoutes) {
+  const file = path.join(distDir, route, "index.html");
+  const html = fs.readFileSync(file, "utf8");
+  for (const [property, value] of Object.entries({
+    "og:site_name": "Pol Gubau Amores",
+    "og:image": portrait,
+    "og:image:width": "600",
+    "og:image:height": "822",
+    "og:image:alt": "Pol Gubau Amores",
+  })) {
+    if (!html.includes(`<meta property="${property}" content="${value}"`)) errors.push(`${route}: inconsistent ${property}`);
+  }
+  const raw = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i)?.[1];
+  const graph = JSON.parse(raw ?? "{}")['@graph'] ?? [];
+  const person = graph.find((n) => n['@type'] === 'Person');
+  const website = graph.find((n) => n['@type'] === 'WebSite');
+  const page = graph.find((n) => ['WebPage', 'ProfilePage'].includes(n['@type']));
+  if (person?.image !== portrait || person?.name !== "Pol Gubau Amores") errors.push(`${route}: inconsistent Person identity`);
+  if (website?.name !== "Pol Gubau Amores" || website?.url !== `${site}/`) errors.push(`${route}: inconsistent WebSite identity`);
+  if (page?.primaryImageOfPage?.url !== portrait || page?.mainEntity?.['@id'] !== person?.['@id']) errors.push(`${route}: inconsistent primary page image or person`);
+}
+const manifest = JSON.parse(fs.readFileSync(path.join(distDir, "manifest.json"), "utf8"));
+if (manifest.name !== "Pol Gubau Amores" || manifest.icons.some((icon) => !/^\d+x\d+$/.test(icon.sizes) || icon.sizes.split('x')[0] !== icon.sizes.split('x')[1])) errors.push("Manifest must use the personal site name and square app icons");
+
 const sitemapPath = path.join(distDir, "sitemap-0.xml");
 if (fs.existsSync(sitemapPath)) {
   const xml = fs.readFileSync(sitemapPath, "utf-8");

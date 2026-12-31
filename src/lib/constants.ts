@@ -16,7 +16,9 @@ export const metadata = {
   name: "Pol Gubau",
   longName: "Pol Gubau Amores",
   slogan: "Co-founder & CTO at Doscientos · Software Engineer",
-  picture: "/profile-photo.webp",
+  picture: "/pol-gubau-amores.webp",
+  pictureWidth: 600,
+  pictureHeight: 822,
 
   links: {
     website: "https://polgubau.com",
@@ -32,5 +34,4 @@ export const metadata = {
   githubRepositories,
   vercelViews: "1M+",
 
-  homeOgImage: "assets/thumbnail.webp",
 };

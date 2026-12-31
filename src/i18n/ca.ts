@@ -21,9 +21,12 @@ export const ca: Record<UiKey, string> = {
   "footer.writing": "Blog",
   "footer.experiments": "Experiments",
   "footer.email": "Email",
+  "footer.downloadCV": "Descarregar CV",
 
   // Accessibility / controls
   "a11y.toggleTheme": "Canviar mode fosc",
+  "a11y.primaryNavigation": "Navegació principal",
+  "a11y.footerNavigation": "Navegació del peu de pàgina",
   "a11y.switchLang": "Canviar idioma",
 
   "home.github.asOf": "Fins al",
@@ -40,7 +43,7 @@ export const ca: Record<UiKey, string> = {
   "seo.home.description": "Cofundador i CTO de Doscientos a Barcelona. Desenvolupo programari a mida, integracions d’IA, productes web i mòbils i eines de codi obert.",
 
   // Home hero
-  "home.hero.title": "Enginyer de programari i fundador",
+  "home.hero.title": "Enginyer de programari",
   "home.hero.location": "Mataró, Barcelona",
   "home.hero.intro": "CTO a <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Creo programari a mida, integracions d’IA i eines de codi obert.",
   "home.stats.npm": "Descàrregues npm",

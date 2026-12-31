@@ -21,9 +21,12 @@ export const es: Record<UiKey, string> = {
   "footer.writing": "Blog",
   "footer.experiments": "Experimentos",
   "footer.email": "Email",
+  "footer.downloadCV": "Descargar CV",
 
   // Accessibility / controls
   "a11y.toggleTheme": "Cambiar modo oscuro",
+  "a11y.primaryNavigation": "Navegación principal",
+  "a11y.footerNavigation": "Navegación del pie de página",
   "a11y.switchLang": "Cambiar idioma",
 
   "home.github.asOf": "Hasta el",
@@ -40,7 +43,7 @@ export const es: Record<UiKey, string> = {
   "seo.home.description": "Cofundador y CTO de Doscientos en Barcelona. Desarrollo software a medida, integraciones de IA, productos web y móviles y herramientas open source.",
 
   // Home hero
-  "home.hero.title": "Ingeniero de software y fundador",
+  "home.hero.title": "Ingeniero de software",
   "home.hero.location": "Mataró, Barcelona",
   "home.hero.intro": "CTO en <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Creo software a medida, integraciones de IA y herramientas de código abierto.",
   "home.stats.npm": "Descargas npm",

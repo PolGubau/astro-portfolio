@@ -2,32 +2,309 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
+      "src": "^/fuzzy/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/fuzzy"
+      }
+    },
+    {
+      "src": "^/blog/designingLibrary/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/designinglibrary"
+      }
+    },
+    {
+      "src": "^/blog/typographyInWebDesign/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/typographyinwebdesign"
+      }
+    },
+    {
+      "src": "^/blog/bio/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/about"
+      }
+    },
+    {
+      "src": "^/experiments/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/ui"
+      }
+    },
+    {
+      "src": "^/projects/stickies/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/projects/stickies"
+      }
+    },
+    {
+      "src": "^/projects/notes/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/projects/notes"
+      }
+    },
+    {
+      "src": "^/projects/projects/paris2024/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/paris2024"
+      }
+    },
+    {
+      "src": "^/projects/projects/beecipes/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/beecipes"
+      }
+    },
+    {
+      "src": "^/projects/projects/games/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/games"
+      }
+    },
+    {
+      "src": "^/projects/projects/nuwe/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/nuwe"
+      }
+    },
+    {
+      "src": "^/projects/projects/animated/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/animated"
+      }
+    },
+    {
+      "src": "^/projects/projects/flags/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/flags"
+      }
+    },
+    {
+      "src": "^/projects/projects/uabmedia/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/uabmedia"
+      }
+    },
+    {
+      "src": "^/projects/projects/trackup/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/trackup"
+      }
+    },
+    {
+      "src": "^/projects/projects/l2024/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/l2024"
+      }
+    },
+    {
+      "src": "^/projects/projects/polui/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/polui"
+      }
+    },
+    {
+      "src": "^/projects/projects/stickies/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/projects/stickies"
+      }
+    },
+    {
+      "src": "^/projects/projects/notes/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/projects/notes"
+      }
+    },
+    {
+      "src": "^/blog/chooseSideProjects/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/blog/chooseSideProjects"
+      }
+    },
+    {
+      "src": "^/projects/blog/chooseSideProjects/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/blog/chooseSideProjects"
+      }
+    },
+    {
+      "src": "^/blog/textAnalysisOfParties/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/blog/textAnalysisOfParties"
+      }
+    },
+    {
+      "src": "^/projects/blog/textAnalysisOfParties/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/blog/textAnalysisOfParties"
+      }
+    },
+    {
+      "src": "^/blog/pol-ui-thesis-introduction/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/blog/pol-ui-thesis-introduction"
+      }
+    },
+    {
+      "src": "^/projects/blog/pol-ui-thesis-introduction/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.polgubau.com/blog/pol-ui-thesis-introduction"
+      }
+    },
+    {
+      "src": "^/projects/docs/use-debounce\\.en-US/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://ui.polgubau.com/docs/useDebounce"
+      }
+    },
+    {
+      "src": "^/projects/docs/component_accordion\\.en-US/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://ui.polgubau.com/docs/accordion"
+      }
+    },
+    {
+      "src": "^/projects/docs/component_pagination\\.en-US/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://ui.polgubau.com/docs/pagination"
+      }
+    },
+    {
+      "src": "^/projects/docs/component_card-stack\\.en-US/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://ui.polgubau.com/docs/cardstack"
+      }
+    },
+    {
+      "src": "^/projects/docs/component_select\\.en-US/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://ui.polgubau.com/docs/select"
+      }
+    },
+    {
+      "src": "^/projects/docs/helpers_merge-deep\\.en-US/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://ui.polgubau.com/docs/mergeDeep"
+      }
+    },
+    {
+      "src": "^/projects/docs/component_tabs\\.en-US/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://ui.polgubau.com/docs/tabs"
+      }
+    },
+    {
+      "src": "^/posts/what-is-nextjs/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/what-is-nextjs"
+      }
+    },
+    {
+      "src": "^/posts/what-is-angular/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/what-is-angular"
+      }
+    },
+    {
+      "src": "^/posts/what-is-vue/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/what-is-vue"
+      }
+    },
+    {
+      "src": "^/posts/what-is-react/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/what-is-react"
+      }
+    },
+    {
+      "src": "^/posts/next-file-conventions/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/next-file-conventions"
+      }
+    },
+    {
+      "src": "^/posts/what-is-web/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/what-is-web"
+      }
+    },
+    {
+      "src": "^/posts/layouts-in-web/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/layouts-in-web"
+      }
+    },
+    {
+      "src": "^/posts/todo_seo/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/todo-seo"
+      }
+    },
+    {
+      "src": "^/projects/wisemark/LICENSE/?$",
+      "status": 308,
+      "headers": {
+        "Location": "https://github.com/PolGubau/wisemark/blob/main/LICENSE"
+      }
+    },
+    {
+      "src": "^/sitemap\\.xml$",
+      "dest": "/sitemap-index.xml"
+    },
+    {
+      "src": "^/(?:rss\\.xml|site\\.webmanifest|manifest\\.json|ai-profile\\.txt|profile-summary\\.txt|person-schema\\.json|llms\\.txt)$",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
+    },
+    {
       "src": "^/(?:es/|ca/)?404/?$",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow"
       },
       "continue": true
-    },
-    {
-      "src": "^/(?!(?:es/|ca/)?404/?$).*$",
-      "headers": {
-        "X-Robots-Tag": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-      },
-      "continue": true
-    },
-    {
-      "src": "/sitemap.xml",
-      "status": 308,
-      "headers": {
-        "Location": "/sitemap-index.xml"
-      }
-    },
-    {
-      "src": "/blog/designingLibrary/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/blog/designinglibrary"
-      }
     },
     {
       "src": "/_astro/(.*)",

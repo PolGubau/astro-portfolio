@@ -1,0 +1,35 @@
+{
+  "blog.polgubau.com": {
+    "/": "https://polgubau.com/blog",
+    "/posts/what-is-nextjs": "https://polgubau.com/blog/what-is-nextjs",
+    "/posts/what-is-angular": "https://polgubau.com/blog/what-is-angular",
+    "/posts/what-is-vue": "https://polgubau.com/blog/what-is-vue",
+    "/posts/what-is-react": "https://polgubau.com/blog/what-is-react",
+    "/posts/next-file-conventions": "https://polgubau.com/blog/next-file-conventions",
+    "/posts/what-is-web": "https://polgubau.com/blog/what-is-web",
+    "/posts/layouts-in-web": "https://polgubau.com/blog/layouts-in-web",
+    "/posts/todo_seo": "https://polgubau.com/blog/todo-seo"
+  },
+  "www.polgubau.com": {
+    "/": "https://polgubau.com/",
+    "/projects": "https://polgubau.com/projects",
+    "/blog": "https://polgubau.com/blog",
+    "/experiments": "https://polgubau.com/ui",
+    "/blog/bio": "https://polgubau.com/about",
+    "/blog/designingLibrary": "https://polgubau.com/blog/designinglibrary",
+    "/blog/typographyInWebDesign": "https://polgubau.com/blog/typographyinwebdesign",
+    "/projects/animated": "https://polgubau.com/projects/animated",
+    "/projects/beecipes": "https://polgubau.com/projects/beecipes",
+    "/projects/flags": "https://polgubau.com/projects/flags",
+    "/projects/fuzzy": "https://polgubau.com/projects/fuzzy",
+    "/projects/games": "https://polgubau.com/projects/games",
+    "/projects/l2024": "https://polgubau.com/projects/l2024",
+    "/projects/nuwe": "https://polgubau.com/projects/nuwe",
+    "/projects/paris2024": "https://polgubau.com/projects/paris2024",
+    "/projects/polui": "https://polgubau.com/projects/polui",
+    "/projects/trackup": "https://polgubau.com/projects/trackup",
+    "/projects/uabmedia": "https://polgubau.com/projects/uabmedia",
+    "/projects/utils": "https://polgubau.com/projects/utils",
+    "/animated';": "https://polgubau.com/projects/animated"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "ui.polgubau.com": {
+    "/theme": "/docs/theme",
+    "/docs/use-debounce.en-US": "/docs/useDebounce",
+    "/docs/component_accordion.en-US": "/docs/accordion",
+    "/docs/component_pagination.en-US": "/docs/pagination",
+    "/docs/component_card-stack.en-US": "/docs/cardstack",
+    "/docs/component_select.en-US": "/docs/select",
+    "/docs/helpers_merge-deep.en-US": "/docs/mergeDeep",
+    "/docs/component_tabs.en-US": "/docs/tabs",
+    "/docs/base_theme.en-US": "/docs/theme",
+    "/docs/component_dynamic-heading.en-US": "/docs/dynamicHeading",
+    "/docs/helpers_safeResJson.en-US": "/docs/safeResJson"
+  },
+  "fuzzy.polgubau.com": {
+    "/get-started": "/docs/get-started"
+  },
+  "ui-storybook.polgubau.com": {
+    "header": "X-Robots-Tag: noindex, follow",
+    "paths": [
+      "/",
+      "/iframe.html"
+    ]
+  }
+}

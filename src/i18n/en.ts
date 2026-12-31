@@ -19,9 +19,12 @@ export const en = {
   "footer.writing": "Writing",
   "footer.experiments": "Experiments",
   "footer.email": "Email",
+  "footer.downloadCV": "Download CV",
 
   // Accessibility / controls
   "a11y.toggleTheme": "Toggle dark mode",
+  "a11y.primaryNavigation": "Main navigation",
+  "a11y.footerNavigation": "Footer navigation",
   "a11y.switchLang": "Switch language",
 
   "home.github.asOf": "Through",
@@ -38,7 +41,7 @@ export const en = {
   "seo.home.description": "Co-founder and CTO of Doscientos in Barcelona. I build custom software, AI integrations, accessible web and mobile products, and open-source tools.",
 
   // Home hero
-  "home.hero.title": "Software engineer & founder",
+  "home.hero.title": "Software engineer",
   "home.hero.location": "Mataró, Barcelona",
   "home.hero.intro": "CTO at <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. I build custom software, AI integrations and open-source tools.",
   "home.stats.npm": "npm downloads",

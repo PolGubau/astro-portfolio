@@ -9,7 +9,7 @@ import {
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-const base = stripLocale(Astro.url.pathname);
+const base = stripLocale(Astro.url.pathname.replace(/\/+$/, "") || "/");
 
 // Routes that have explicit locale equivalents beyond EN
 const translatedRoutes = ["/", "/about", "/ui", "/blog", "/projects"];
@@ -29,6 +29,8 @@ function getTarget(base: string, targetLocale: Locale): string {
   if (projectMatch) {
     return localizePath(`/projects/${projectMatch[1]}`, targetLocale);
   }
+  // Articles are English-only; keep visitors in the writing section.
+  if (base.startsWith("/blog/")) return localizePath("/blog", targetLocale);
   return localizePath("/", targetLocale);
 }
 
@@ -40,22 +42,23 @@ const langs: { locale: Locale; label: string; ariaLabel: string }[] = [
 ---
 
 <div
-  class="flex items-center rounded-full border border-ink/10 overflow-hidden text-xs font-medium tracking-wide"
+  class="inline-flex items-center gap-0.5 rounded-full border border-ink/15 p-0.5 text-xs font-medium tracking-wide"
   role="group"
   aria-label={t("a11y.language")}
 >
   {
     langs.map(({ locale: l, label, ariaLabel }) =>
       l === locale ? (
-        <span aria-current="true" class="px-2.5 py-1 bg-ink text-background">
+        <span aria-current="true" class="flex min-h-11 min-w-11 items-center justify-center rounded-full bg-ink text-background">
           {label}
         </span>
       ) : (
         <a
           href={getTarget(base, l)}
+          hreflang={l}
           aria-label={label + " · " + ariaLabel}
           title={ariaLabel}
-          class="px-2.5 py-1 text-ink/70 hover:text-ink hover:bg-ink/5 transition-colors duration-150"
+          class="flex min-h-11 min-w-11 items-center justify-center rounded-full text-ink/70 hover:text-ink hover:bg-ink/5 transition-colors duration-150"
         >
           {label}
         </a>

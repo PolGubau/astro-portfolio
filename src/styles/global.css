@@ -233,7 +233,7 @@ main {
     @apply text-neutral-300 dark:text-neutral-700;
 
     &::after {
-      @apply text-neutral-300 dark:text-neutral-700;
+      color: inherit;
       content: "#";
     }
   }

@@ -1,7 +1,7 @@
 ---
 title: "What is the World Wide Web? URLs, HTTP, HTML and browsers"
 seoTitle: "What Is the Web? URLs, HTTP, HTML and Browsers"
-seoDescription: "Understand how the web works from URL and DNS resolution to HTTP, HTML, CSS, JavaScript and browser rendering."
+seoDescription: "Understand what happens when you open a website, from URL and DNS resolution to HTTP, HTML, CSS, JavaScript and browser rendering."
 publishedAt: "2023-10-27"
 updatedAt: "2026-12-31"
 summary: "A beginner-friendly explanation of what happens when you open a website."

@@ -7,6 +7,7 @@ import me from "../../assets/media/me.webp";
 import { getLocale, useTranslations } from "../../i18n/utils";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { metadata } from "../../lib/constants";
+import { annualGitHubContributions } from "../../lib/github";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
@@ -73,16 +74,18 @@ const t = useTranslations(locale);
       {
         [
           {
-            value: `${new Date().getFullYear() - 2019}+`,
-            label: t("about.stats.years"),
+            value: `${metadata.experienceYears}+`,
+            label: t("home.stats.years"),
           },
           { value: new Intl.NumberFormat(locale).format(Number(metadata.npmDownloads)), label: t("about.stats.npm") },
-          { value: "150+", label: t("about.stats.components") },
+          { value: new Intl.NumberFormat(locale).format(annualGitHubContributions.total), label: t("home.stats.contributions").replace("{year}", String(annualGitHubContributions.year)), href: metadata.links.github },
           { value: new Intl.NumberFormat(locale).format(Number(metadata.githubRepositories)), label: t("about.stats.projects") },
-        ].map(({ value, label }) => (
+        ].map(({ value, label, href }) => (
           <div class="flex flex-col gap-1 px-6 py-5 bg-background">
             <span class="text-2xl font-medium">{value}</span>
-            <span class="text-sm text-ink/70">{label}</span>
+            <span class="text-sm text-ink/70">
+              {href ? <a href={href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-ink">{label}</a> : label}
+            </span>
           </div>
         ))
       }

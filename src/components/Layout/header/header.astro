@@ -2,26 +2,19 @@
 import { Image } from "astro:assets";
 import me from "../../../assets/media/me.webp";
 import { getLocale, localizePath, useTranslations } from "../../../i18n/utils";
-import { metadata } from "../../../lib/constants";
+import { formatThousands, metadata } from "../../../lib/constants";
+import { annualGitHubContributions } from "../../../lib/github";
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
-const npmDownloads = Number(metadata.npmDownloads);
-const formattedNpmDownloads = new Intl.NumberFormat(locale).format(
-  npmDownloads,
-);
-const githubRepositories = Number(metadata.githubRepositories);
-const formattedGitHubRepositories = new Intl.NumberFormat(locale).format(
-  githubRepositories,
-);
-
-const stats = [
+const stats: { value: string; label: string; href?: string }[] = [
+  { value: `${metadata.experienceYears}+`, label: t("home.stats.years") },
+  { value: formatThousands(metadata.npmDownloads), label: t("home.stats.npm") },
   {
-    value: formattedNpmDownloads,
-    label: t("home.stats.npm"),
+    value: new Intl.NumberFormat(locale).format(annualGitHubContributions.total),
+    label: t("home.stats.contributions").replace("{year}", String(annualGitHubContributions.year)),
+    href: metadata.links.github,
   },
-  { value: "150+", label: t("about.stats.components") },
-  { value: formattedGitHubRepositories, label: t("home.stats.projects") },
 ];
 ---
 
@@ -45,9 +38,11 @@ const stats = [
   </div>
 
   <dl class="grid max-w-xl grid-cols-3 gap-x-3 border-t border-ink/10 pt-5 sm:gap-x-6">
-    {stats.map(({ value, label }) => (
+    {stats.map(({ value, label, href }) => (
       <div class="flex min-w-0 flex-col gap-1">
-        <dt class="order-2 text-xs leading-snug text-ink/70">{label}</dt>
+        <dt class="order-2 text-xs leading-snug text-ink/70">
+          {href ? <a href={href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-ink">{label}</a> : label}
+        </dt>
         <dd class="order-1 text-lg font-medium tabular-nums md:text-2xl">{value}</dd>
       </div>
     ))}

@@ -48,7 +48,8 @@ export const es: Record<UiKey, string> = {
   "home.hero.intro": "CTO en <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Creo software a medida, integraciones de IA y herramientas de código abierto.",
   "home.stats.npm": "Descargas npm",
   "home.stats.vercel": "Peticiones Vercel/año",
-  "home.stats.years": "Años de experiencia",
+  "home.stats.years": "Años creando software",
+  "home.stats.contributions": "Contribuciones GitHub · {year}",
   "home.stats.projects": "Repositorios públicos",
 
   // Home sections
@@ -100,9 +101,7 @@ export const es: Record<UiKey, string> = {
     'Con el tiempo pasé de crear webs con WordPress a desarrollar aplicaciones con React, y de proyectos independientes a un puesto de frontend a tiempo completo en Mesalvo. Mi trabajo de fin de grado dio lugar a <a href="/es/projects/polui" class="text-ink underline underline-offset-4 hover:opacity-70">Pol-UI</a>, una librería React con más de 150 componentes, 62k+ descargas en npm y una nota de 10/10 con mención especial de la UAB.',
   "about.story.p3":
     'Tras graduarme, me trasladé a Alemania para trabajar más cerca de la sede de Mesalvo. Más tarde volví a España y cofundé <a href="/es/projects/doscientos" class="text-ink underline underline-offset-4 hover:opacity-70">Doscientos</a>, donde lidero la ingeniería de la plataforma de producto del estudio.',
-  "about.stats.years": "Años creando",
   "about.stats.npm": "descargas npm",
-  "about.stats.components": "componentes React",
   "about.stats.projects": "Repositorios públicos",
   "about.beyond.title": "Más allá de la pantalla",
   "about.beyond.caption1": "Entrevistado en TV3 sobre tecnología y diseño",

@@ -48,7 +48,8 @@ export const ca: Record<UiKey, string> = {
   "home.hero.intro": "CTO a <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Creo programari a mida, integracions d’IA i eines de codi obert.",
   "home.stats.npm": "Descàrregues npm",
   "home.stats.vercel": "Peticions Vercel/any",
-  "home.stats.years": "Anys d'experiència",
+  "home.stats.years": "Anys creant programari",
+  "home.stats.contributions": "Contribucions GitHub · {year}",
   "home.stats.projects": "Repositoris públics",
 
   // Home sections
@@ -100,9 +101,7 @@ export const ca: Record<UiKey, string> = {
     'Amb el temps vaig passar de crear webs amb WordPress a desenvolupar aplicacions React, i de projectes independents a una feina de frontend a temps complet a Mesalvo. El meu treball de fi de grau va donar lloc a <a href="/ca/projects/polui" class="text-ink underline underline-offset-4 hover:opacity-70">Pol-UI</a>, una llibreria React amb més de 150 components, 62k+ descàrregues a npm i una nota de 10/10 amb menció especial de la UAB.',
   "about.story.p3":
     'Després de graduar-me, em vaig traslladar a Alemanya per treballar més a prop de la seu de Mesalvo. Més tard vaig tornar a Espanya i vaig cofundar <a href="/ca/projects/doscientos" class="text-ink underline underline-offset-4 hover:opacity-70">Doscientos</a>, on lidero l\'enginyeria de la plataforma de producte de l\'estudi.',
-  "about.stats.years": "Anys creant",
   "about.stats.npm": "descàrregues npm",
-  "about.stats.components": "components React",
   "about.stats.projects": "Repositoris públics",
   "about.beyond.title": "Més enllà de la pantalla",
   "about.beyond.caption1": "Entrevistat a TV3 sobre tecnologia i disseny",

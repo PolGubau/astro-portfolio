@@ -19,6 +19,15 @@ for (const [source, target] of Object.entries(redirects)) {
     assert(url.protocol === 'https:' && hosts.has(url.hostname), `Unexpected destination: ${target}`);
   }
 }
+// Legacy case-only aliases must run after static files: Vercel can match
+// route regexes case-insensitively, which would otherwise redirect a page to itself.
+const filesystemIndex = routes.findIndex(r => r.handle === 'filesystem');
+for (const [source, target] of Object.entries(redirects)) {
+  if (source.toLowerCase() === target.toLowerCase()) {
+    const ruleIndex = routes.findIndex(r => r.status === 308 && r.headers?.Location === target);
+    assert(filesystemIndex >= 0 && ruleIndex > filesystemIndex, `Case alias must follow filesystem: ${source}`);
+  }
+}
 assert(routes.some(r => r.src === '^/sitemap\\.xml$' && r.dest === '/sitemap-index.xml'));
 assert(fs.existsSync('dist/sitemap-index.xml'));
 console.log(`✔ Validated ${Object.keys(redirects).length} historical redirects and stable sitemap alias.`);

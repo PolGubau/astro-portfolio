@@ -9,20 +9,6 @@
       }
     },
     {
-      "src": "^/blog/designingLibrary/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/blog/designinglibrary"
-      }
-    },
-    {
-      "src": "^/blog/typographyInWebDesign/?$",
-      "status": 308,
-      "headers": {
-        "Location": "/blog/typographyinwebdesign"
-      }
-    },
-    {
       "src": "^/blog/bio/?$",
       "status": 308,
       "headers": {
@@ -322,6 +308,20 @@
     },
     {
       "handle": "filesystem"
+    },
+    {
+      "src": "^/blog/designingLibrary/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/designinglibrary"
+      }
+    },
+    {
+      "src": "^/blog/typographyInWebDesign/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/blog/typographyinwebdesign"
+      }
     },
     {
       "src": "^/es(/.*)?$",

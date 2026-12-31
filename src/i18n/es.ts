@@ -40,7 +40,7 @@ export const es: Record<UiKey, string> = {
   "seo.home.description": "Cofundador y CTO de Doscientos en Barcelona. Desarrollo software a medida, integraciones de IA, productos web y móviles y herramientas open source.",
 
   // Home hero
-  "home.hero.title": "Construyo software, productos y negocios.",
+  "home.hero.title": "Ingeniero de software para empresas",
   "home.hero.intro": "Cofundador y CTO de <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Ingeniero de software especializado en producto, software a medida e integraciones de IA. Desde Mataró, Barcelona.",
   "home.stats.npm": "Descargas de paquetes npm",
   "home.stats.vercel": "Peticiones Vercel/año",
@@ -121,19 +121,19 @@ export const es: Record<UiKey, string> = {
     "Experimentos de UI interactivos y animaciones hechos con React: microinteracciones, motion design y patrones creativos por Pol Gubau Amores.",
 
   // Blog index page
-  "blog.heading": "Artículos",
-  "blog.subtitle": "Artículos técnicos sobre desarrollo web y diseño",
+  "blog.heading": "Artículos de desarrollo frontend",
+  "blog.subtitle": "Guías de React y TypeScript y lecciones sobre sistemas de diseño y rendimiento web.",
   "blog.notice": "Los artículos están escritos en inglés.",
   "blog.meta.title":
     "Blog - Artículos de React, TypeScript y frontend por Pol Gubau",
-  "blog.meta.description": "Artículos técnicos de ingeniería de software, React, TypeScript, rendimiento web y sistemas de diseño por Pol Gubau Amores.",
+  "blog.meta.description": "Artículos de desarrollo frontend de Pol Gubau Amores. Guías de React y TypeScript, sistemas de diseño y un caso práctico de migración de Next.js a Astro.",
   "blog.filter.all": "Todos",
   "blog.filter.empty": "Todavía no hay artículos con esta etiqueta.",
 
   // Projects index page
-  "projects.heading": "Proyectos",
+  "projects.heading": "Proyectos de ingeniería de software",
   "projects.subtitle":
-    "Una selección de trabajo en web, móvil, open source y freelance.",
+    "Explora el software que he desarrollado, desde una app para un festival y un backoffice empresarial hasta componentes React de código abierto.",
   "projects.similar": "Proyectos similares",
   "projects.meta.title": "Proyectos de software y producto | Pol Gubau",
   "projects.meta.description": "Proyectos de ingeniería de Pol Gubau: software empresarial a medida, aplicaciones web y móviles, sistemas de diseño y herramientas open source.",

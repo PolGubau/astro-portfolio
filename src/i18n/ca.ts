@@ -40,7 +40,7 @@ export const ca: Record<UiKey, string> = {
   "seo.home.description": "Cofundador i CTO de Doscientos a Barcelona. Desenvolupo programari a mida, integracions d’IA, productes web i mòbils i eines de codi obert.",
 
   // Home hero
-  "home.hero.title": "Construeixo programari, productes i negocis.",
+  "home.hero.title": "Enginyer de programari per a empreses",
   "home.hero.intro": "Cofundador i CTO de <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Enginyer de programari especialitzat en producte, programari a mida i integracions d’IA. Des de Mataró, Barcelona.",
   "home.stats.npm": "Descàrregues de paquets npm",
   "home.stats.vercel": "Peticions Vercel/any",
@@ -121,19 +121,19 @@ export const ca: Record<UiKey, string> = {
     "Experiments d'UI interactius i animacions fets amb React: microinteraccions, motion design i patrons creatius per Pol Gubau Amores.",
 
   // Blog index page
-  "blog.heading": "Articles",
-  "blog.subtitle": "Articles tècnics sobre desenvolupament web i disseny",
+  "blog.heading": "Articles de desenvolupament frontend",
+  "blog.subtitle": "Guies de React i TypeScript i lliçons sobre sistemes de disseny i rendiment web.",
   "blog.notice": "Els articles estan escrits en anglès.",
   "blog.meta.title":
     "Blog - Articles de React, TypeScript i frontend per Pol Gubau",
-  "blog.meta.description": "Articles tècnics d’enginyeria de programari, React, TypeScript, rendiment web i sistemes de disseny per Pol Gubau Amores.",
+  "blog.meta.description": "Articles de desenvolupament frontend de Pol Gubau Amores. Guies de React i TypeScript, sistemes de disseny i un cas pràctic de migració de Next.js a Astro.",
   "blog.filter.all": "Tots",
   "blog.filter.empty": "Encara no hi ha articles amb aquesta etiqueta.",
 
   // Projects index page
-  "projects.heading": "Projectes",
+  "projects.heading": "Projectes d’enginyeria de programari",
   "projects.subtitle":
-    "Una selecció de feina en web, mòbil, open source i freelance.",
+    "Explora el programari que he desenvolupat, des d’una app per a un festival i un backoffice empresarial fins a components React de codi obert.",
   "projects.similar": "Projectes similars",
   "projects.meta.title": "Projectes de programari i producte | Pol Gubau",
   "projects.meta.description": "Projectes d’enginyeria de Pol Gubau: programari empresarial a mida, aplicacions web i mòbils, sistemes de disseny i eines de codi obert.",

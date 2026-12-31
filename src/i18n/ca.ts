@@ -50,6 +50,12 @@ export const ca: Record<UiKey, string> = {
   "home.stats.vercel": "Peticions Vercel/any",
   "home.stats.years": "Anys creant programari",
   "home.stats.contributions": "Contribucions GitHub · {year}",
+  "home.hero.stats.years.label": "Anys creant",
+  "home.hero.stats.years.detail": "programari",
+  "home.hero.stats.npm.label": "Descàrregues",
+  "home.hero.stats.npm.detail": "a npm",
+  "home.hero.stats.contributions.label": "Contribucions",
+  "home.hero.stats.contributions.detail": "GitHub · {year}",
   "home.stats.projects": "Repositoris públics",
 
   // Home sections

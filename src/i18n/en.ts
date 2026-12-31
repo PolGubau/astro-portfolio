@@ -48,6 +48,12 @@ export const en = {
   "home.stats.vercel": "Vercel requests/year",
   "home.stats.years": "Years building software",
   "home.stats.contributions": "GitHub contributions · {year}",
+  "home.hero.stats.years.label": "Years building",
+  "home.hero.stats.years.detail": "software",
+  "home.hero.stats.npm.label": "Downloads",
+  "home.hero.stats.npm.detail": "on npm",
+  "home.hero.stats.contributions.label": "Contributions",
+  "home.hero.stats.contributions.detail": "GitHub · {year}",
   "home.stats.projects": "Public repositories",
 
   // Home sections

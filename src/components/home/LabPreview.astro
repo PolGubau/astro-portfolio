@@ -1,0 +1,28 @@
+---
+import { Icon } from "astro-icon/components";
+import { getLocale, localizePath, useTranslations } from "../../i18n/utils";
+import { getVideoUrl } from "../../lib/concept-media";
+import Video from "../experiments/Video.astro";
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const concepts = [
+  { name: "avatar", title: "Avatar group", width: 960, height: 720 },
+  { name: "switch", title: "Friendly switch", width: 1024, height: 576 },
+  { name: "slide-cards", title: "Sliding cards", width: 768, height: 576 },
+];
+---
+<section class="flex flex-col gap-4 md:gap-5">
+  <div class="flex items-baseline justify-between gap-4">
+    <h2 class="text-xl md:text-2xl font-medium tracking-tight">{t("nav.experiments")}</h2>
+    <a href={localizePath("/ui", locale)} data-astro-prefetch="hover" class="inline-flex items-center gap-1 shrink-0 text-sm text-ink/70 hover:text-ink">
+      {t("home.lab.all")} <Icon name="lucide:arrow-right" class="size-3.5" aria-hidden="true" />
+    </a>
+  </div>
+  <div class="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
+    {concepts.map(({ name, title, width, height }, index) => (
+      <div class:list={["min-w-0", index === 0 && "col-span-2 md:col-span-1"]}>
+        <Video name={name} src={getVideoUrl(name)} title={title} width={width} height={height} preview />
+      </div>
+    ))}
+  </div>
+</section>

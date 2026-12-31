@@ -1,124 +1,136 @@
 ---
+import { Icon } from "astro-icon/components";
+import { getLocale, localizePath, useTranslations } from "../../i18n/utils";
 interface Props {
+  name: string;
   src: string;
-  date: string;
+  date?: string;
   title: string;
   width: number;
   height: number;
   tech?: string[];
-  style?: {
-    aspectRatio: string;
-  };
+  style?: { aspectRatio: string };
+  preview?: boolean;
 }
-const { src, date, title, width, height, tech, style } = Astro.props;
+const { name, src, date, title, width, height, tech, style, preview = false } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 ---
-
-<div
-  class="group relative overflow-hidden rounded-xl border border-ink/10 bg-ink/5 transition-all hover:border-ink/20 hover:shadow-lg"
->
-  <!-- Video Container with Lazy Loading -->
-  <div class="relative overflow-hidden" style={style}>
+<article class="group min-w-0" data-experiment>
+  <div class="relative overflow-hidden rounded-xl border border-ink/10 bg-ink/5" data-motion="media" style={preview ? { aspectRatio: "16 / 9" } : style}>
     <video
-      muted
-      loop
-      playsinline
-      width={width}
-      height={height}
-      class="lazy-video h-full w-full object-cover bg-ink/10"
+      muted loop playsinline preload="none"
+      width={width} height={height}
+      class="absolute inset-0 h-full w-full object-contain"
+      poster={`/concept-posters/${name}.webp`}
       data-src={src}
-    >
-      Your browser does not support the video tag.
-    </video>
-
-    <!-- Loading placeholder -->
-    <div
-      class="absolute inset-0 bg-ink/5 flex items-center justify-center loading-placeholder"
-    >
-      <div
-        class="h-8 w-8 animate-spin rounded-full border-2 border-ink/20 border-t-ink/60"
-      >
+      data-manual-only={name === "infinity-canvas" ? "true" : undefined}
+      aria-label={title}
+    ></video>
+    <button type="button" class="experiment-play absolute bottom-2 right-2 flex size-10 items-center justify-center rounded-full bg-background/95 text-ink border border-ink/15 shadow-sm transition-transform hover:scale-105 focus-visible:outline-offset-2" data-press
+      data-play-label={t("ui.play")} data-pause-label={t("ui.pause")}
+      aria-label={`${t("ui.play")}: ${title}`} title={t("ui.play")} hidden>
+      <Icon name="lucide:play" class="play-icon size-4" aria-hidden="true" />
+      <Icon name="lucide:pause" class="pause-icon size-4" aria-hidden="true" />
+    </button>
+  </div>
+  <div class="flex items-start justify-between gap-2 px-0.5 pt-2">
+    {preview ? (
+      <a href={`${localizePath("/ui", locale)}#experiment-${name}`} class="group/link inline-flex items-center gap-1 text-sm font-medium hover:underline underline-offset-4">
+        <h3 class="capitalize">{title}</h3>
+        <Icon name="lucide:arrow-up-right" class="size-3 shrink-0 text-ink/50 group-hover/link:text-ink" aria-hidden="true" />
+      </a>
+    ) : (
+      <div>
+        <h2 class="text-sm font-medium capitalize">{title}</h2>
+        {tech && <p class="mt-0.5 text-xs text-ink/65">{tech.join(" · ")}</p>}
       </div>
-    </div>
+    )}
+    {!preview && date && <time class="shrink-0 text-xs tabular-nums text-ink/60" datetime={date}>{date.slice(0, 4)}</time>}
   </div>
+</article>
 
-  <!-- Info Overlay -->
-  <div
-    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 opacity-0 transition-opacity group-hover:opacity-100"
-  >
-    <h3 class="font-semibold text-white capitalize">{title}</h3>
-    {
-      tech && tech.length > 0 && (
-        <div class="mt-2 flex flex-wrap gap-1">
-          {tech.map((t) => (
-            <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs text-white backdrop-blur-sm">
-              {t}
-            </span>
-          ))}
-        </div>
-      )
-    }
-    <p class="mt-1 text-xs text-white/70">{date}</p>
-  </div>
-</div>
+<style>
+  .experiment-play[hidden] { display: none; }
+  .pause-icon { display: none; }
+  [data-playing] .play-icon { display: none; }
+  [data-playing] .pause-icon { display: block; }
+</style>
 
 <script>
-  // Intersection Observer for lazy loading videos
-  if ("IntersectionObserver" in window) {
-    const videoObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const video = entry.target as HTMLVideoElement;
-            const source = video.getAttribute("data-src");
-
-            if (source) {
-              // Create and append source element
-              const sourceElement = document.createElement("source");
-              sourceElement.src = source;
-              sourceElement.type = "video/mp4";
-              video.appendChild(sourceElement);
-
-              // Load and play the video
-              video.load();
-              video.play().catch(() => {
-                // Autoplay might be blocked, that's ok
-              });
-
-              // Hide loading placeholder
-              const placeholder = video.nextElementSibling;
-              if (placeholder?.classList.contains("loading-placeholder")) {
-                placeholder.classList.add("opacity-0");
-                setTimeout(() => placeholder.remove(), 300);
-              }
-
-              // Stop observing this video
-              videoObserver.unobserve(video);
-            }
-          }
-        });
-      },
-      {
-        rootMargin: "50px", // Start loading 50px before entering viewport
-        threshold: 0.1,
-      },
-    );
-
-    // Observe all lazy videos
-    document.querySelectorAll(".lazy-video").forEach((video) => {
-      videoObserver.observe(video);
-    });
-  } else {
-    // Fallback for browsers without IntersectionObserver
-    document.querySelectorAll(".lazy-video").forEach((video) => {
-      const videoElement = video as HTMLVideoElement;
-      const source = videoElement.getAttribute("data-src");
-      if (source) {
-        const sourceElement = document.createElement("source");
-        sourceElement.src = source;
-        sourceElement.type = "video/mp4";
-        videoElement.appendChild(sourceElement);
-        videoElement.load();
-      }
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-experiment]")).map((card) => ({
+    card,
+    video: card.querySelector("video")!,
+    button: card.querySelector<HTMLButtonElement>(".experiment-play")!,
+    ratio: 0,
+    manual: false,
+    stopped: false,
+    pending: false,
+  }));
+  function sync(card: typeof cards[number]) {
+    const playing = !card.video.paused;
+    card.card.toggleAttribute("data-playing", playing);
+    const label = playing ? card.button.dataset.pauseLabel : card.button.dataset.playLabel;
+    card.button.setAttribute("aria-label", `${label}: ${card.video.getAttribute("aria-label")}`);
+    card.button.title = label ?? "";
+  }
+  async function play(card: typeof cards[number]) {
+    if (card.pending || !card.video.paused) return;
+    if (!card.video.src) card.video.src = card.video.dataset.src ?? "";
+    card.pending = true;
+    try {
+      await card.video.play();
+    } catch { /* Autoplay may be blocked; the explicit play button remains. */ }
+    finally { card.pending = false; sync(card); }
+  }
+  function reconcile() {
+    // At most two autoplay videos; explicit playback takes priority.
+    const visible = cards.filter((c) => c.ratio >= 0.25 && !c.stopped)
+      .sort((a, b) => Number(b.manual) - Number(a.manual) || b.ratio - a.ratio);
+    const allowed = new Set(visible.filter((c) => c.manual || (
+      !motion.matches && !connection?.saveData && c.video.dataset.manualOnly !== "true"
+    )).slice(0, 2));
+    cards.forEach((card) => {
+      if (!document.hidden && allowed.has(card)) void play(card);
+      else if (!card.video.paused || card.pending) card.video.pause();
     });
   }
+  cards.forEach((card) => {
+    card.button.hidden = false;
+    card.video.muted = true;
+    card.video.addEventListener("play", () => sync(card));
+    card.video.addEventListener("pause", () => sync(card));
+    card.button.addEventListener("click", () => {
+      if (!card.video.paused || card.pending) {
+        card.stopped = true;
+        card.manual = false;
+        card.video.pause();
+      } else {
+        card.stopped = false;
+        card.manual = true;
+        card.ratio = Math.max(card.ratio, 0.25);
+        if (!card.video.src) card.video.src = card.video.dataset.src ?? "";
+        // Invoke play in the user gesture, before reconciling autoplay.
+        void play(card);
+      }
+      reconcile();
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const card = cards.find((c) => c.video === entry.target);
+        if (card) {
+          card.ratio = entry.intersectionRatio;
+          if (card.ratio < 0.25) card.manual = false;
+        }
+      });
+      reconcile();
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    cards.forEach((c) => observer.observe(c.video));
+  }
+  document.addEventListener("visibilitychange", reconcile);
+  motion.addEventListener("change", reconcile);
 </script>

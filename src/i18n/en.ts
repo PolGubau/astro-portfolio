@@ -50,6 +50,11 @@ export const en = {
   "home.stats.projects": "Public repositories",
 
   // Home sections
+  "home.lab.all": "All experiments",
+  "ui.play": "Play animation",
+  "ui.pause": "Pause animation",
+  "home.feature.doscientos": "Product platform, backoffice and shared packages.",
+  "home.feature.polui": "Accessible React component library with 150+ components.",
   "home.work.title": "Selected projects",
   "home.work.all": "All projects",
   "home.writing.all": "All articles",

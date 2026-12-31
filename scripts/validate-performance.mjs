@@ -4,7 +4,7 @@ import { gzipSync } from "node:zlib";
 
 const dist = path.resolve("dist");
 const budgets = { html: 30, css: 35, js: 30 };
-const routes = ["", "es", "ca", "about", "projects", "blog"];
+const routes = ["", "es", "ca", "about", "projects", "blog", "ui", "es/ui", "ca/ui"];
 let failed = false;
 
 for (const route of routes) {

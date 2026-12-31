@@ -43,9 +43,9 @@ export const ca: Record<UiKey, string> = {
   "seo.home.description": "Cofundador i CTO de Doscientos a Barcelona. Desenvolupo programari a mida, integracions d’IA, productes web i mòbils i eines de codi obert.",
 
   // Home hero
-  "home.hero.title": "Enginyer de programari",
+  "home.hero.title": "Soc en Pol i creo productes digitals.",
   "home.hero.location": "Mataró, Barcelona",
-  "home.hero.intro": "CTO a <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Creo programari a mida, integracions d’IA i eines de codi obert.",
+  "home.hero.intro": "CTO a <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. Desenvolupo programari a mida, integracions d’IA i eines de codi obert.",
   "home.stats.npm": "Descàrregues npm",
   "home.stats.vercel": "Peticions Vercel/any",
   "home.stats.years": "Anys creant programari",

@@ -41,9 +41,9 @@ export const en = {
   "seo.home.description": "Co-founder and CTO of Doscientos in Barcelona. I build custom software, AI integrations, accessible web and mobile products, and open-source tools.",
 
   // Home hero
-  "home.hero.title": "Software engineer",
+  "home.hero.title": "Hi, I’m Pol. I build digital products.",
   "home.hero.location": "Mataró, Barcelona",
-  "home.hero.intro": "CTO at <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. I build custom software, AI integrations and open-source tools.",
+  "home.hero.intro": "CTO at <a href=\"https://doscientos.es\" class=\"text-ink underline underline-offset-4\">Doscientos</a>. I develop custom software, AI integrations and open-source tools.",
   "home.stats.npm": "npm downloads",
   "home.stats.vercel": "Vercel requests/year",
   "home.stats.years": "Years building software",

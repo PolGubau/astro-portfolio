@@ -16,7 +16,8 @@
     "optimize:images": "node scripts/optimize-images.js",
     "optimize:images:dry": "node scripts/optimize-images.js --dry-run",
     "stats:refresh": "pnpm github:repos && pnpm github:contributions && pnpm npm:downloads",
-    "validate:performance": "node scripts/validate-performance.mjs"
+    "validate:performance": "node scripts/validate-performance.mjs",
+    "test:webmcp": "node --experimental-strip-types --test scripts/test-webmcp.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.3",

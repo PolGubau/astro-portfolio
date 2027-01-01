@@ -93,6 +93,13 @@ const {
       </div>
     </div>
     <script>
+      // Unsupported browsers never request the WebMCP implementation or data.
+      const context = (document as Document & { modelContext?: import("../lib/webmcp/tools").ModelContext }).modelContext;
+      if (typeof context?.registerTool === "function" && !document.querySelector('meta[name="robots"][content*="noindex"]')) {
+        import("../lib/webmcp/client").then(({ install }) => install(context)).catch(() => {});
+      }
+    </script>
+    <script>
       // Only pull in medium-zoom (and run it) on pages that actually have
       // zoomable content, instead of shipping/executing it on every route.
       // Load the optional zoom library only after the visitor approaches a photo.

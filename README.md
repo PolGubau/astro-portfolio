@@ -82,3 +82,9 @@ paths; the migration does not remove them.
 `scripts/seo-docs-hosts.json` records additional redirects for known documentation
 moves and the noindex header for Storybook preview routes. Public documentation
 remains indexable; only the UI preview shell and iframe variants are excluded.
+
+### WebMCP (experimental)
+
+Compatible browsers discover six read-only tools through `document.modelContext`: `get_profile`, `get_experience`, `search_projects`, `get_project`, `search_articles` and `get_contact_options`. They use the same published Astro content and locale as the site. No tool sends email, performs mutations or calls external services. Unsupported browsers do not load the WebMCP module; compatible browsers fetch the static locale index only when a tool is called. No additional dependencies or private packages are required.
+
+Run `pnpm build && pnpm test:webmcp` to validate the tool contracts and language-specific public links. To inspect native discovery, use a WebMCP-enabled Chrome build and its WebMCP testing/DevTools support. WebMCP is not a remote MCP server and does not imply support by every web crawler or AI agent.

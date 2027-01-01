@@ -314,6 +314,13 @@
       "continue": true
     },
     {
+      "src": "^/webmcp/(?:en|es|ca)\\.json$",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
+    },
+    {
       "handle": "filesystem"
     },
     {
